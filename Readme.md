@@ -54,5 +54,3 @@ Sistema tipográfico responsive basado en `rem + clamp()`.
 ## Tasks
 
 - Netlify (change url) - Buy domain
-
-- Routing no se pueda entrar a donde yo no quiera (por ejemplo /data)
