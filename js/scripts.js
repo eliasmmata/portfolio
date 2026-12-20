@@ -1475,4 +1475,13 @@ document.addEventListener("DOMContentLoaded", async function () {
   initContactForm();
   initReel("freelance-reel");
   initReel("wordpress-reel");
+
+  // Everything is rendered: lift the boot screen (see <head> in index.html).
+  // Waits for the web fonts too, so the text doesn't reflow when they swap in,
+  // but never longer than a moment.
+  await Promise.race([
+    document.fonts?.ready ?? Promise.resolve(),
+    new Promise((resolve) => setTimeout(resolve, 1200)),
+  ]);
+  document.documentElement.classList.remove("is-booting");
 });

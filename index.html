@@ -20,6 +20,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Boot screen: all copy is rendered by scripts.js, so the page stays
+         hidden (dark screen + "LOADING") until the text and fonts are in place.
+         Nothing moves once it shows. The timeout is a failsafe if the script
+         never runs; without JS the class is never added. -->
+    <script>
+        document.documentElement.classList.add("is-booting");
+        setTimeout(function () { document.documentElement.classList.remove("is-booting"); }, 8000);
+    </script>
+    <link rel="modulepreload" href="../js/scripts.js">
+    <link rel="modulepreload" href="../data/data.js">
+    <link rel="modulepreload" href="../data/data.es.js">
     <link rel="preload" href="../assets/fonts/FreePixel.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../scss/styles.css">
 </head>
@@ -321,7 +332,8 @@
                     <p class="contact-privacy-title" id="form-privacy-title"></p>
                     <p class="contact-privacy-copy" id="form-privacy-copy"></p>
                     <div class="contact-check">
-                        <input onclick="formInputNotEmpty()" required type="checkbox" name="privacy" value="accepted" id="privacy">
+                        <!-- no `name` on purpose: consent is required to send, but it is not part of the message -->
+                        <input onclick="formInputNotEmpty()" required type="checkbox" id="privacy">
                         <label for="privacy" id="form-privacy-checkbox"></label>
                     </div>
                 </div>
