@@ -49,3 +49,16 @@
   for = "/404.html"
   [headers.values]
     X-Robots-Tag = "noindex"
+
+# basic security headers for every response
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # don't let other sites embed this one in a frame (clickjacking)
+    X-Frame-Options = "SAMEORIGIN"
+    # browsers must respect the declared file types
+    X-Content-Type-Options = "nosniff"
+    # don't leak full URLs to other sites
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    # the site uses none of these device features
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

@@ -310,22 +310,24 @@
                  visitor stays on the page. `bot-field` is the spam honeypot. -->
             <form class="contact-form" id="message-form" name="contact" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
                 <input type="hidden" name="form-name" value="contact">
+                <!-- subject of the notification email; scripts.js adds the sender's name -->
+                <input type="hidden" name="subject" value="Portfolio: nuevo mensaje">
                 <p hidden>
                     <label>Leave this field empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
                 </p>
                 <div class="contact-field">
                     <label for="name" id="form-name-label"></label>
-                    <input type="text" placeholder="" name="name" minlength="1" required id="name"
+                    <input type="text" placeholder="" name="name" minlength="1" maxlength="100" required id="name"
                         onkeyup="formInputNotEmpty()">
                 </div>
                 <div class="contact-field">
                     <label for="email" id="form-email-label"></label>
-                    <input type="email" placeholder="" name="email" minlength="1" required id="email"
+                    <input type="email" placeholder="" name="email" minlength="1" maxlength="150" required id="email"
                         onkeyup="formInputNotEmpty()">
                 </div>
                 <div class="contact-field">
                     <label for="message" id="form-message-label"></label>
-                    <textarea name="message" rows="5" id="message" onkeyup="formInputNotEmpty()"
+                    <textarea name="message" rows="5" maxlength="4000" id="message" onkeyup="formInputNotEmpty()"
                         placeholder=""></textarea>
                 </div>
                 <div class="contact-privacy">

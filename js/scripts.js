@@ -446,12 +446,26 @@ function initContactForm() {
     if (submitText) submitText.textContent = submitButton.dataset.sendingText || idleText;
     if (errorLine) errorLine.hidden = true;
 
+    // Netlify's notification email only shows the message field, so the
+    // sender's name and email are written at the top of it (they are still
+    // sent as their own fields too) and the name goes in the subject.
+    const fields = new URLSearchParams(new FormData(form));
+    // single line only: these two end up in the subject / header lines
+    const oneLine = (value) => (value || "").replace(/[\r\n]+/g, " ").trim();
+    const senderName = oneLine(fields.get("name"));
+    const senderEmail = oneLine(fields.get("email"));
+    fields.set("subject", `Portfolio: mensaje de ${senderName}`);
+    fields.set(
+      "message",
+      `Nombre: ${senderName}\nEmail: ${senderEmail}\n\n${fields.get("message") || ""}`,
+    );
+
     let sent = false;
     try {
       const response = await fetch("/", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(new FormData(form)).toString(),
+        body: fields.toString(),
       });
       sent = response.ok;
     } catch {
