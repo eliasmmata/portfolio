@@ -5,144 +5,248 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title></title>
+    <title>Elías Moreno · Lead Full Stack Developer & Software Architect in Madrid</title>
+    <meta name="description" id="meta-description" content="Lead Full Stack Developer & Software Architect in Madrid. I build e-commerce platforms, APIs and AI integrations in production with TypeScript, Node.js, Next.js and MySQL.">
+    <meta name="theme-color" content="#160d1a">
+    <meta property="og:type" content="website">
+    <meta property="og:title" id="og-title" content="Elías Moreno · Lead Full Stack Developer & Software Architect in Madrid">
+    <meta property="og:description" id="og-description" content="Lead Full Stack Developer & Software Architect in Madrid. I build e-commerce platforms, APIs and AI integrations in production with TypeScript, Node.js, Next.js and MySQL.">
+    <meta property="og:image" content="../images/designs/imac-thegroupmh.webp">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="shortcut icon" type="image/jpg" href="../images/personal/space.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@200&family=Roboto&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/fonts/fonts.css">
-    <!-- <link rel="stylesheet" href="../css/initialMediaQueries.css">
-    <link rel="stylesheet" href="../css/initialStyles.css"> -->
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../scss/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta2/css/all.min.css"
         integrity="sha512-YWzhKL2whUzgiheMoBFwW8CKV4qpHQAEuvilg9FAn5VJUDwKZZxkJNuGM4XkWuk94WCrrwslk8yWNGmY1EduTA=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
-    <nav id="inicio">
-        <div class="nav-image" id="nav-image" role="img" aria-label=""></div>
-        <div class="arcade-container">
-            <button class="retro-burger" id="menu-toggle" aria-label="" aria-controls="main-menu" aria-expanded="false"
-                type="button">
-                <div class="invader-pixels"></div>
-            </button>
-        </div>
-        <ul class="menu" id="main-menu">
-            <li><a id="nav-cv-link" href="../assets/cv/cv_26_en.pdf" target="_blank" rel="noopener"></a></li>
-            <li><a id="nav-portfolio-link" href="#last-projects"></a></li>
-            <li><a id="nav-about-link" href="#about-me"></a></li>
-            <li><a href="#stack" id="stack-menu"></a></li>
-            <li><a href="#" id="nav-googleplus-link"></a></li>
-            <li class="menu-language-item">
-                <div class="menu-language-switcher" id="language-switcher" role="group" aria-label="">
-                    <button type="button" class="lang-button" data-language="en" aria-label="">
-                        <img src="../images/logos/uk_flag.png" alt="" aria-hidden="true">
-                    </button>
-                    <button type="button" class="lang-button" data-language="es" aria-label="">
-                        <img src="../images/logos/es_flag.png" alt="" aria-hidden="true">
-                    </button>
+    <header class="hero-shell">
+        <nav id="inicio">
+            <a class="nav-brand" href="#inicio" id="nav-brand">
+                <span class="nav-image" id="nav-image" role="img" aria-label=""></span>
+                <span class="nav-handle" id="nav-handle" aria-hidden="true">@eliasmmata</span>
+            </a>
+            <div class="arcade-container">
+                <button class="retro-burger" id="menu-toggle" aria-label="" aria-controls="main-menu" aria-expanded="false"
+                    type="button">
+                    <div class="invader-pixels"></div>
+                </button>
+            </div>
+            <ul class="menu" id="main-menu">
+                <li><a class="menu-cv" id="nav-cv-link" href="../assets/cv/cv_26_en.pdf" target="_blank" rel="noopener"></a></li>
+                <li><a class="menu-work" id="nav-work-link" href="#current-work"></a></li>
+                <li><a class="menu-projects" id="nav-portfolio-link" href="#last-projects"></a></li>
+                <li><a class="menu-about" id="nav-about-link" href="#about-me"></a></li>
+                <li><a class="menu-power" href="#stack" id="stack-menu"></a></li>
+                <li><a class="menu-contact" href="#contact-form" id="nav-contact-link"></a></li>
+                <li><a class="menu-gplus" href="#" id="nav-googleplus-link"></a></li>
+                <li class="menu-language-item">
+                    <div class="menu-language-switcher" id="language-switcher" role="group" aria-label="">
+                        <button type="button" class="lang-button" data-language="en" aria-label="">
+                            <img src="../images/logos/uk_flag.png" alt="" aria-hidden="true">
+                        </button>
+                        <button type="button" class="lang-button" data-language="es" aria-label="">
+                            <img src="../images/logos/es_flag.png" alt="" aria-hidden="true">
+                        </button>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+        <section class="hero" id="hero">
+            <div class="hero-inner">
+                <div class="hero-copy">
+                    <p class="hero-kicker">
+                        <span class="sr-only" id="hero-kicker-sr"></span>
+                        <span class="hero-kicker-text" id="hero-kicker-text" aria-hidden="true"></span>
+                    </p>
+                    <h1 class="name" id="hero-name"></h1>
+                    <div class="animation-one">
+                        <h6 class="title">
+                            <span class="old-text" id="hero-old-text"></span>
+                            <span class="new-text" id="hero-new-text"></span>
+                        </h6>
+                    </div>
+                    <p class="whoami" id="hero-description"></p>
+                    <button type="button" class="hero-more" id="hero-more" aria-expanded="false" aria-controls="hero-description"></button>
+                    <div class="section-two-cta-row">
+                        <button type="button" class="button-section-two" id="section-two-cv-button" data-cv-href="../assets/cv/cv_26_en.pdf">
+                            <span id="section-two-button-cv"></span>
+                            <span data-joystick-icon aria-hidden="true"></span>
+                        </button>
+                        <button type="button" class="button-section-two button-section-two-alt" onclick="location.href='#current-work'">
+                            <span id="section-two-button-portfolio"></span>
+                            <span data-joystick-icon aria-hidden="true"></span>
+                        </button>
+                    </div>
+                    <div class="hero-share" id="hero-share" role="group" aria-label="">
+                        <p class="hero-share-label" id="hero-share-label" aria-hidden="true"></p>
+                        <div class="hero-share-dock">
+                            <a class="social-tile share-tile" style="--brand: #25d366" data-share="whatsapp" target="_blank" rel="noopener" href="#">
+                                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                            </a>
+                            <a class="social-tile share-tile" style="--brand: #4ea3f2" data-share="linkedin" target="_blank" rel="noopener" href="#">
+                                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                            </a>
+                            <a class="social-tile share-tile" style="--brand: #5b8cff" data-share="facebook" target="_blank" rel="noopener" href="#">
+                                <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                            </a>
+                            <a class="social-tile share-tile" style="--brand: #3bb6f0" data-share="telegram" target="_blank" rel="noopener" href="#">
+                                <i class="fab fa-telegram-plane" aria-hidden="true"></i>
+                            </a>
+                            <button type="button" class="social-tile share-tile" style="--brand: #f979d1" data-share="copy">
+                                <i class="fa-solid fa-link" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <p id="watchme"></p>
                 </div>
-            </li>
-        </ul>
-    </nav>
-    <main>
-        <div>
-            <h1 class="name" id="hero-name"></h1>
-            <div class="animation-one">
-                <h6 class="title">
-                    <span class="old-text" id="hero-old-text"></span>
-                    <span class="new-text" id="hero-new-text"></span>
-                </h6>
+                <div class="hero-stage">
+                    <div class="hero-sun" aria-hidden="true"></div>
+                    <div class="hero-floor" aria-hidden="true"></div>
+                    <div class="section-two-left">
+                        <img class="laptop-image" id="laptop-image" src="../images/designs/macbook-tritonblue.webp" alt="">
+                        <img class="imac-image" id="imac-image" src="../images/designs/imac-thegroupmh.webp" alt="">
+                        <img class="iphone-image" id="iphone-image" src="../images/designs/iphone-audibax.webp" alt="">
+                    </div>
+                </div>
             </div>
-            <p class="whoami" id="hero-description"></p>
-            <p id="watchme"></p>
-        </div>
-        <section id="section-two">
-            <div class="section-two-left">
-                <img class="laptop-image" id="laptop-image" src="../images/designs/macbook.png" alt="">
-                <img class="imac-image" id="imac-image" src="../images/designs/imac.png" alt="">
-                <img class="iphone-image" id="iphone-image" src="../images/designs/iphone.png" alt="">
-            </div>
-            <div class="section-two-right">
+            <div class="hero-hud">
                 <h2 id="section-two-title"></h2>
-                <div class="tech-grid" id="current-stack-container">
-                    <!-- Tech items will be rendered here by JavaScript -->
+                <div class="hero-stack-wrap">
+                    <span class="hero-pacman" id="hero-pacman" aria-hidden="true"></span>
+                    <div class="hero-stack" id="current-stack-container">
+                        <!-- Tech logos rendered by JavaScript (auto-scrolling row, eaten by pac-man) -->
+                    </div>
                 </div>
-                <div class="section-two-cta-row">
-                    <button type="button" class="button-section-two" id="section-two-cv-button" data-cv-href="../assets/cv/cv_26_en.pdf">
-                        <span id="section-two-button-cv"></span>
-                        <span data-joystick-icon aria-hidden="true"></span>
-                    </button>
-                    <button type="button" class="button-section-two button-section-two-alt" onclick="location.href='#last-projects'">
-                        <span id="section-two-button-portfolio"></span>
-                        <span data-joystick-icon aria-hidden="true"></span>
-                    </button>
-                </div>
+                <p class="hero-score" aria-hidden="true"><span>SCORE</span> <span id="hero-score">000000</span></p>
             </div>
         </section>
-        <div id="last-projects">
-            <h3 id="last-projects-title"></h3>
-            <h6 id="last-projects-subtitle"></h6>
-        </div>
-        <div class="projects-carousel-shell">
-            <section class="section-three-front projects-grid projects-carousel-track" id="fullstack-projects-container">
-                <!-- Projects will be rendered here by JavaScript -->
+    </header>
+    <main>
+        <div class="screen" id="now-playing">
+            <div id="current-work">
+                <h3 id="current-work-title"></h3>
+                <h6 id="current-work-subtitle"></h6>
+            </div>
+            <section class="current-work" id="current-work-section">
+                <div class="current-work-media work-carousel" id="work-carousel" role="region"
+                    aria-roledescription="carousel">
+                    <div class="current-work-shot">
+                        <div class="work-carousel-track" id="work-carousel-track">
+                            <!-- Slides rendered by JavaScript from uiContent.currentWork.gallery -->
+                        </div>
+                    </div>
+                    <div class="work-carousel-progress" id="work-carousel-progress">
+                        <!-- One segment per website, rendered by JavaScript -->
+                    </div>
+                    <div class="work-carousel-bar">
+                        <p class="work-carousel-caption" id="work-carousel-caption"></p>
+                        <div class="work-carousel-controls">
+                            <span class="work-carousel-counter" id="work-carousel-counter" aria-hidden="true"></span>
+                            <button type="button" class="projects-nav-btn work-carousel-btn" data-work-dir="prev">
+                                <svg class="nav-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
+                            </button>
+                            <button type="button" class="projects-nav-btn work-carousel-btn" data-work-dir="next">
+                                <svg class="nav-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="current-work-copy">
+                    <p class="current-work-company" id="current-work-company"></p>
+                    <h4 class="current-work-role" id="current-work-role"></h4>
+                    <p class="current-work-description" id="current-work-description"></p>
+                    <ul class="current-work-tags" id="current-work-tags"></ul>
+                    <div class="current-work-feature">
+                        <p class="current-work-label" id="current-work-label"></p>
+                        <p class="current-work-project" id="current-work-project"></p>
+                        <p class="current-work-project-description" id="current-work-project-description"></p>
+                        <ul class="current-work-highlights" id="current-work-highlights"></ul>
+                    </div>
+                </div>
             </section>
-            <div class="projects-carousel-controls">
-                <button type="button" class="projects-nav-btn projects-nav-btn-prev" data-carousel-target="fullstack-projects-container"
-                    data-carousel-direction="prev" aria-label="">
-                    <img src="../assets/svgs/arcade-buttons/arcade-button-fullstack-prev.svg" alt="" aria-hidden="true">
-                </button>
-                <button type="button" class="projects-nav-btn projects-nav-btn-next" data-carousel-target="fullstack-projects-container"
-                    data-carousel-direction="next" aria-label="">
-                    <img src="../assets/svgs/arcade-buttons/arcade-button-fullstack-next.svg" alt="" aria-hidden="true">
-                </button>
+        </div>
+        <div class="band-dark">
+            <div id="last-projects">
+                <h3 id="last-projects-title"></h3>
+                <h6 id="last-projects-subtitle"></h6>
+            </div>
+            <div class="reel" id="freelance-reel">
+                <div class="reel-band">
+                    <div class="reel-track" id="fullstack-projects-container">
+                        <!-- Project "cartridges" rendered by JavaScript -->
+                    </div>
+                </div>
+                <div class="reel-controls">
+                    <button type="button" class="projects-nav-btn reel-btn" data-carousel-target="fullstack-projects-container"
+                        data-carousel-direction="prev" aria-label="">
+                        <svg class="nav-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
+                    </button>
+                    <span class="reel-counter" id="freelance-reel-counter" aria-hidden="true"></span>
+                    <button type="button" class="projects-nav-btn reel-btn" data-carousel-target="fullstack-projects-container"
+                        data-carousel-direction="next" aria-label="">
+                        <svg class="nav-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
             </div>
         </div>
         <div id="work-section">
             <h3 id="wordpress-title"></h3>
             <h6 id="wordpress-subtitle"></h6>
         </div>
-        <div class="projects-carousel-shell">
-            <section class="section-three-work projects-grid projects-carousel-track" id="wordpress-projects-container">
-                <!-- WordPress projects will be rendered here by JavaScript -->
+        <div class="reel reel--alt" id="wordpress-reel">
+            <div class="reel-band">
+                <div class="reel-track" id="wordpress-projects-container">
+                    <!-- WordPress project cards rendered by JavaScript -->
+                </div>
+            </div>
+            <div class="reel-controls">
+                <button type="button" class="projects-nav-btn reel-btn" data-carousel-target="wordpress-projects-container"
+                    data-carousel-direction="prev" aria-label="">
+                    <svg class="nav-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
+                </button>
+                <span class="reel-counter" id="wordpress-reel-counter" aria-hidden="true"></span>
+                <button type="button" class="projects-nav-btn reel-btn" data-carousel-target="wordpress-projects-container"
+                    data-carousel-direction="next" aria-label="">
+                    <svg class="nav-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+        </div>
+        <div class="band-dark">
+            <div id="about-me">
+                <h3 id="about-section-title"></h3>
+                <h6 id="about-section-subtitle"></h6>
+            </div>
+            <section id="section-four" class="about">
+                <aside class="about-player">
+                    <div class="about-portrait">
+                        <img class="about-portrait-base" id="space-image" src="../images/personal/space.jpg" alt="" />
+                        <img class="about-portrait-hover" id="alterego-image" src="../images/personal/portfolioPic.jpg" alt="" />
+                    </div>
+                    <p class="about-portrait-hint" id="about-portrait-hint"></p>
+                    <p class="about-player-kicker" id="about-player-kicker"></p>
+                    <p class="about-player-name" id="about-player-name"></p>
+                    <dl class="about-stats" id="about-stats"></dl>
+                </aside>
+                <ol class="about-levels" id="about-cards-container">
+                    <!-- About me "levels" rendered by JavaScript -->
+                </ol>
+                <div class="about-controls" id="about-controls">
+                    <button type="button" class="projects-nav-btn" data-carousel-target="about-cards-container"
+                        data-carousel-direction="prev" aria-label="">
+                        <svg class="nav-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
+                    </button>
+                    <div class="about-pager" id="about-counter"></div>
+                    <button type="button" class="projects-nav-btn" data-carousel-target="about-cards-container"
+                        data-carousel-direction="next" aria-label="">
+                        <svg class="nav-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
             </section>
-            <div class="projects-carousel-controls">
-                <button type="button" class="projects-nav-btn projects-nav-btn-prev" data-carousel-target="wordpress-projects-container"
-                    data-carousel-direction="prev" aria-label="">
-                    <img src="../assets/svgs/arcade-buttons/arcade-button-fullstack-prev.svg" alt="" aria-hidden="true">
-                </button>
-                <button type="button" class="projects-nav-btn projects-nav-btn-next" data-carousel-target="wordpress-projects-container"
-                    data-carousel-direction="next" aria-label="">
-                    <img src="../assets/svgs/arcade-buttons/arcade-button-fullstack-next.svg" alt="" aria-hidden="true">
-                </button>
-            </div>
         </div>
-        <div id="about-me">
-            <h3 id="about-section-title"></h3>
-            <h6 id="about-section-subtitle"></h6>
-        </div>
-        <section id="section-four">
-        <div class="portfolio-card">
-            <div class="alterego-wrapper">
-                <img class="space" id="space-image" src="../images/personal/space.jpg" alt="" />
-                <img class="alterego-hover" id="alterego-image" src="../images/personal/portfolioPic.jpg" alt="" />
-            </div>
-            </div>
-            <div id="about-cards-container" class="about-carousel-track">
-                <!-- About me cards will be rendered here by JavaScript -->
-            </div>
-            <div class="projects-carousel-controls">
-                <button type="button" class="projects-nav-btn projects-nav-btn-prev" data-carousel-target="about-cards-container"
-                    data-carousel-direction="prev" aria-label="">
-                    <img src="../assets/svgs/arcade-buttons/arcade-button-fullstack-prev.svg" alt="" aria-hidden="true">
-                </button>
-                <button type="button" class="projects-nav-btn projects-nav-btn-next" data-carousel-target="about-cards-container"
-                    data-carousel-direction="next" aria-label="">
-                    <img src="../assets/svgs/arcade-buttons/arcade-button-fullstack-next.svg" alt="" aria-hidden="true">
-                </button>
-            </div>
-        </section>
         <div id="stack">
             <h3 id="stack-section-title"></h3>
             <h6 id="stack-section-subtitle"></h6>
@@ -154,78 +258,133 @@
             <div class="projects-carousel-controls">
                 <button type="button" class="projects-nav-btn projects-nav-btn-prev" data-carousel-target="stack-container"
                     data-carousel-direction="prev" aria-label="">
-                    <img src="../assets/svgs/arcade-buttons/arcade-button-fullstack-prev.svg" alt="" aria-hidden="true">
+                    <svg class="nav-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
                 </button>
                 <button type="button" class="projects-nav-btn projects-nav-btn-next" data-carousel-target="stack-container"
                     data-carousel-direction="next" aria-label="">
-                    <img src="../assets/svgs/arcade-buttons/arcade-button-fullstack-next.svg" alt="" aria-hidden="true">
+                    <svg class="nav-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
                 </button>
             </div>
         </section>
+    </main>
+    <div class="band-dark band-end">
         <div id="contact-form">
             <h3 id="contact-title"></h3>
             <h6 id="contact-subtitle"></h6>
         </div>
-        <div class="form-container">
-            <fieldset>
-                <legend id="form-legend"></legend>
-                <form action="https://formsubmit.co/f1c78a7f95917047ef0dc4833c5de6e3" method="POST" target="_blank">
-                    <label>
-                        <p id="form-name-label"></p>
-                        <input type="text" placeholder="" name="name" minlength="1" required id="name"
-                            onkeyup="formInputNotEmpty()">
-                    </label>
-                    <label>
-                        <p id="form-email-label"></p>
-                        <input type="email" placeholder="" name="email" minlength="1" required id="email"
-                            onkeyup="formInputNotEmpty()">
-                    </label>
-                    <label>
-                        <p id="form-message-label"></p>
-                        <textarea name="Message" rows="4" cols="50" id="message" onkeyup="formInputNotEmpty()"
-                            placeholder=""></textarea>
-                    </label>
-                    <p id="form-privacy-title"></p>
-                    <p id="form-privacy-copy"></p>
-                    <div class="checkbox-wrapper">
-                        <input onclick="formInputNotEmpty()" required type="checkbox" name="privacy policy"
-                            id="privacy">
-                        <label class="checkbox-label" id="form-privacy-checkbox" for="privacy"></label>
-
+        <div class="contact" id="contact-section">
+            <aside class="contact-dialog">
+                <p class="contact-dialog-kicker" id="contact-kicker"></p>
+                <p class="contact-dialog-title" id="form-legend"></p>
+                <p class="contact-dialog-text" id="contact-intro"></p>
+                <p class="contact-dialog-label" id="contact-direct-label"></p>
+                <ul class="contact-links">
+                    <li>
+                        <a href="mailto:eliasmmata@hotmail.com">
+                            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                            <span>eliasmmata@hotmail.com</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.linkedin.com/in/pabloeliasmorenomata/" target="_blank" rel="noopener">
+                            <i class="fa-solid fa-ghost" aria-hidden="true"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                    </li>
+                </ul>
+            </aside>
+            <form class="contact-form" action="https://formsubmit.co/f1c78a7f95917047ef0dc4833c5de6e3" method="POST" target="_blank">
+                <div class="contact-field">
+                    <label for="name" id="form-name-label"></label>
+                    <input type="text" placeholder="" name="name" minlength="1" required id="name"
+                        onkeyup="formInputNotEmpty()">
+                </div>
+                <div class="contact-field">
+                    <label for="email" id="form-email-label"></label>
+                    <input type="email" placeholder="" name="email" minlength="1" required id="email"
+                        onkeyup="formInputNotEmpty()">
+                </div>
+                <div class="contact-field">
+                    <label for="message" id="form-message-label"></label>
+                    <textarea name="Message" rows="5" id="message" onkeyup="formInputNotEmpty()"
+                        placeholder=""></textarea>
+                </div>
+                <div class="contact-privacy">
+                    <p class="contact-privacy-title" id="form-privacy-title"></p>
+                    <p class="contact-privacy-copy" id="form-privacy-copy"></p>
+                    <div class="contact-check">
+                        <input onclick="formInputNotEmpty()" required type="checkbox" name="privacy policy" id="privacy">
+                        <label for="privacy" id="form-privacy-checkbox"></label>
                     </div>
-                    <label class="tooltip">
-                        <input id="submit-button-form" disabled type="submit" value=""
-                            class="trigger-btn cursor-pointer" href="#myModal" data-toggle="modal"></input>
-                        <span class="tooltiptext" id="tooltiptext"></span>
-                    </label>
-                    <input type="hidden" name="_next" value="https://weteachfrontend.com">
-                    <input type="hidden" name="_captcha" value="false">
-                </form>
-            </fieldset>
-    </main>
-    <footer>
-        <div class="triangle">
-            <a href="#inicio" id="back-to-top-link" class="back-to-top" title="">
-                <i class="fas fa-arrow-up"></i>
-            </a>
+                </div>
+                <div class="contact-submit">
+                    <button id="submit-button-form" disabled type="submit" data-target="#myModal" data-toggle="modal">
+                        <span id="submit-button-text"></span>
+                        <span data-joystick-icon aria-hidden="true"></span>
+                    </button>
+                    <span class="contact-hint" id="tooltiptext"></span>
+                </div>
+                <input type="hidden" name="_next" value="https://weteachfrontend.com">
+                <input type="hidden" name="_captcha" value="false">
+            </form>
         </div>
-        <div class="rrss">
-            <a href="https://www.linkedin.com/in/pabloeliasmorenomata/" target="_blank" class="fas fa-ghost"></a>
-            <a class="fab fa-github" href="https://github.com/eliasmmata" target="_blank"></a>
-            <a class="fab fa-solid fa-image-portrait" href="https://prezi.com/p/chp_axboypxo/?present=1"
-                target="_blank"></a>
-            <a class="fa-solid fa-paper-plane" href="mailto:eliasmmata@hotmail.com" target="_blank"></a>
-            <a class="fab fa-spotify"
-                href="https://open.spotify.com/playlist/5bVBeH92yY1pQWulhev2Up?si=1c107fa2989a4ff4&nd=1"
-                target="_blank"></a>
+        <footer>
+            <div class="triangle">
+                <a href="#inicio" id="back-to-top-link" class="back-to-top" title="">
+                    <i class="fas fa-arrow-up"></i>
+                </a>
+            </div>
+            <div class="footer-follow">
+                <p class="footer-follow-title" id="footer-follow-title"></p>
+                <div class="social-dock" id="social-dock" role="navigation" aria-label="">
+                    <a class="social-tile" style="--brand: #4ea3f2" href="https://www.linkedin.com/in/pabloeliasmorenomata/"
+                        target="_blank" rel="noopener" aria-label="LinkedIn">
+                        <i class="fa-solid fa-ghost" aria-hidden="true"></i>
+                        <span class="social-tile-label">LinkedIn</span>
+                    </a>
+                    <a class="social-tile" style="--brand: #ece6f2" href="https://github.com/eliasmmata"
+                        target="_blank" rel="noopener" aria-label="GitHub">
+                        <i class="fab fa-github" aria-hidden="true"></i>
+                        <span class="social-tile-label">GitHub</span>
+                    </a>
+                    <a class="social-tile" style="--brand: #5b93ff" href="https://prezi.com/p/chp_axboypxo/?present=1"
+                        target="_blank" rel="noopener" aria-label="Prezi">
+                        <i class="fa-solid fa-image-portrait" aria-hidden="true"></i>
+                        <span class="social-tile-label">Prezi</span>
+                    </a>
+                    <a class="social-tile" style="--brand: #00d7c3" href="mailto:eliasmmata@hotmail.com"
+                        id="social-email-link" aria-label="">
+                        <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                        <span class="social-tile-label" id="social-email-label"></span>
+                    </a>
+                    <a class="social-tile" style="--brand: #1ed760"
+                        href="https://open.spotify.com/playlist/5bVBeH92yY1pQWulhev2Up?si=1c107fa2989a4ff4&nd=1"
+                        target="_blank" rel="noopener" aria-label="Spotify">
+                        <i class="fab fa-spotify" aria-hidden="true"></i>
+                        <span class="social-tile-label">Spotify</span>
+                    </a>
+                </div>
+            </div>
+            <div class="copywright">
+                <p>
+                    <span id="copyright-label"></span> <span id="year"></span><span id="elias"></span><span
+                        class="copyright-separator" id="copyright-separator"></span><span class="copyright-role" id="copyright-role"></span>
+                </p>
+            </div>
+        </footer>
+    </div>
+    <div id="privacy-modal" class="privacy-modal" hidden>
+        <div class="privacy-modal-overlay" data-privacy-close></div>
+        <div class="privacy-modal-card" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title">
+            <p class="privacy-modal-kicker" id="privacy-modal-kicker"></p>
+            <h4 class="privacy-modal-title" id="privacy-modal-title"></h4>
+            <dl class="privacy-modal-list" id="privacy-modal-list"></dl>
+            <button type="button" class="button-section-two privacy-modal-close" data-privacy-close>
+                <span id="privacy-modal-close-text"></span>
+                <span data-joystick-icon aria-hidden="true"></span>
+            </button>
         </div>
-        <div class="copywright">
-            <p>
-                <span id="copyright-label"></span> <span id="year"></span><span id="elias"></span><span
-                    class="copyright-separator" id="copyright-separator"></span><span class="copyright-role" id="copyright-role"></span>
-            </p>
-        </div>
-    </footer>
+    </div>
     <div id="googleplus-joke-modal" class="googleplus-joke-modal" hidden aria-hidden="true">
         <div class="googleplus-joke-overlay" data-googleplus-close></div>
         <div class="googleplus-joke-card" role="dialog" aria-modal="true" aria-labelledby="googleplus-joke-title">

@@ -12,6 +12,19 @@ https://mycolor.space/?hex=%23F979D1&sub=1
 #66004c rgb(102, 0, 76)
 #d8bfd8 rgb(216, 191, 216)
 
+## Estilos
+
+Todo el CSS vive en `scss/styles.css` y se edita directamente (no hay compilación Sass, aunque la carpeta se llame `scss`).
+
+Fuentes (mismo sistema que Mensch-Maschine, cargadas desde Google Fonts en `index.html`):
+
+| Variable         | Fuente        | Uso                                        |
+| ---------------- | ------------- | ------------------------------------------ |
+| `--font-display` | Archivo Black | Títulos, siempre en mayúsculas             |
+| `--font-body`    | Archivo       | Texto                                      |
+| `--font-mono`    | IBM Plex Mono | Etiquetas pequeñas: empresa, dominios, estadísticas, pie |
+| `--font-pixel`   | FreePixel (`assets/fonts/FreePixel.ttf`) | Menú, botones, "We come in peace", subtítulos de sección, nota de hover, labels del formulario, títulos de tarjetas del stack, modal Google+ |
+
 ## Typography scale (`scss/styles.css`)
 
 Sistema tipográfico responsive basado en `rem + clamp()`.
@@ -28,6 +41,7 @@ Sistema tipográfico responsive basado en `rem + clamp()`.
 | `--fs-body-md`    | Texto base de UI / botones                          |
 | `--fs-body-sm`    | Texto secundario / labels                           |
 | `--fs-caption`    | Texto legal / copyright                             |
+| `--fs-button`     | Texto de los botones arcade                         |
 | `--fs-nav`        | Navegación principal                                |
 | `--fs-social`     | Iconografía social                                  |
 
