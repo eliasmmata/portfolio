@@ -3554,7 +3554,7 @@ body.googleplus-open {
   .hero .whoami {
     order: 5;
     margin-top: 1.1rem;
-    font-size: 0.98rem;
+    font-size: 1rem;
     line-height: 1.55;
     -webkit-box-orient: vertical;
   }
@@ -4435,7 +4435,7 @@ h3 {
   gap: 1.25rem;
   margin: 0 0 1.1rem;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.3em;
@@ -4889,7 +4889,7 @@ h3 {
 /* "Madrid HiFi · Right here, right now" fits on one line on phones */
 @media only screen and (max-width: 767px) {
   .current-work-company {
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     letter-spacing: 0.02em;
   }
 }
@@ -5030,7 +5030,7 @@ h3 {
 
 .about-stat dt {
   font-family: var(--font-pixel);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.06em;
 }
@@ -5204,7 +5204,7 @@ h3 {
 
 .reel-card-stack {
   font-family: var(--font-pixel);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: 0.06em;
@@ -5628,7 +5628,7 @@ h3 {
   .reel-card-overlay .reel-card-stack {
     --pop-delay: 0.22s;
     padding: 0.3rem 0.6rem 0.25rem;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     color: var(--color-accent-lilac);
     background: rgba(var(--rgb-accent-lilac), 0.1);
     box-shadow:
@@ -6187,7 +6187,7 @@ body.thanks-open {
   align-items: baseline;
   gap: 0.5rem;
   font-family: var(--font-pixel);
-  font-size: 0.98rem;
+  font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -6776,7 +6776,7 @@ footer {
 
   .screen .current-work-description {
     margin-top: 0.7rem;
-    font-size: clamp(0.95rem, 1.05vw, 1.05rem);
+    font-size: var(--fs-button);
     line-height: 1.5;
   }
 
@@ -6882,12 +6882,12 @@ footer {
 }
 
 .contact-privacy-title {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
 }
 
 .contact-privacy-copy {
   margin-top: 0.3rem;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   line-height: 1.5;
 }
 
