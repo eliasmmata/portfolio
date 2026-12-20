@@ -943,7 +943,7 @@ a {
   opacity: 0.5 !important;
 }
 
-@media only screen and (min-width: 768px) and (max-width: 1022px) {
+@media only screen and (min-width: 768px) and (max-width: 1199px) {
   .section-two-cta-row .button-section-two {
     flex: 0 0 auto;
     width: 100%;
@@ -1514,7 +1514,7 @@ nav {
   }
 }
 
-@media (min-width: 768px) and (max-width: 1022px) {
+@media (min-width: 768px) and (max-width: 1199px) {
   .section-two-cta-row {
     display: flex;
   }
@@ -1542,7 +1542,7 @@ nav {
   }
 }
 
-@media only screen and (min-width: 1023px) {
+@media only screen and (min-width: 1200px) {
   .whoami {
     width: min(100%, 56rem);
     padding: 0 4rem;
@@ -1675,7 +1675,7 @@ nav {
     0.5px 1px 0 rgba(var(--rgb-accent-plum), 0.2);
 }
 
-@media only screen and (min-width: 768px) and (max-width: 1022px) {
+@media only screen and (min-width: 768px) and (max-width: 1199px) {
   .section-two-cta-row {
     flex-direction: column;
     flex-wrap: nowrap;
@@ -4291,7 +4291,7 @@ body.googleplus-open {
 }
 
 /* Extra large devices (large laptops and desktops, 1023px and up) */
-@media only screen and (min-width: 1023px) {
+@media only screen and (min-width: 1200px) {
   body {
     margin: 0.25rem 8rem 1rem;
   }
@@ -5357,7 +5357,7 @@ h3 {
   gap: calc(var(--reel-gap) + 6px);
 }
 
-@media only screen and (min-width: 768px) and (max-width: 1022px) {
+@media only screen and (min-width: 768px) and (max-width: 1199px) {
   .reel-card {
     flex-basis: calc((100% - (var(--reel-gap) + 6px)) / 2 - var(--pix) * 2);
   }
@@ -7111,7 +7111,7 @@ footer {
   --nav-px: 0px;
 }
 
-@media only screen and (min-width: 1023px) {
+@media only screen and (min-width: 1200px) {
   :root {
     --nav-px: 1.5rem;
   }
