@@ -38,6 +38,7 @@ Sistema tipográfico responsive basado en `rem + clamp()`.
 | `--fs-heading-lg` | Subtítulos grandes (`h2`, títulos destacados)       |
 | `--fs-heading-md` | Subtítulos medios / llamadas (`#watchme`, tarjetas) |
 | `--fs-heading-sm` | Subtítulos pequeños / labels destacados             |
+| `--fs-heading-dialog` | Títulos de cajas y diálogos (contacto, privacidad, rol actual) |
 | `--fs-title`      | Eyebrow / subtítulo compacto (`h6`)                 |
 | `--fs-body-lg`    | Texto principal destacado (`.whoami`)               |
 | `--fs-body-md`    | Texto base de UI / botones                          |

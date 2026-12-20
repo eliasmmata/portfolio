@@ -133,6 +133,8 @@ html.is-booting::after {
   --fs-heading-lg: clamp(1.35rem, 2.2vw, 2rem);
   --fs-heading-md: clamp(1.15rem, 1.7vw, 1.5rem);
   --fs-heading-sm: clamp(1.05rem, 1.35vw, 1.25rem);
+  /* titles of boxes and dialogs: contact card, privacy popup, current role */
+  --fs-heading-dialog: clamp(1.25rem, 1.8vw, 1.6rem);
   --fs-title: clamp(0.95rem, 1.35vw, 1.2rem);
   --fs-body-lg: clamp(1.05rem, 1.25vw, 1.2rem);
   --fs-body-md: clamp(1rem, 1.1vw, 1.12rem);
@@ -1839,14 +1841,12 @@ nav {
   filter: drop-shadow(0 16px 18px rgba(var(--rgb-black), 0.55));
 }
 
-/* --- HUD strip with the stack --- */
+/* --- HUD strip with the stack: part of the hero screen, no divider or band --- */
 .hero-hud {
   display: flex;
   align-items: center;
   gap: 1.5rem;
   padding: 1rem clamp(1.5rem, 4vw, 3.5rem) 1.15rem;
-  background: rgba(var(--rgb-black), 0.28);
-  border-top: 2px dashed rgba(var(--rgb-accent-lilac), 0.25);
 }
 
 .hero-hud h2 {
@@ -5774,7 +5774,7 @@ h3 {
 .contact-dialog-title {
   margin: 0.9rem 0 0;
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-size: var(--fs-heading-dialog);
   line-height: 1.15;
   text-transform: uppercase;
   color: var(--color-accent-pink);
@@ -6169,7 +6169,7 @@ body.thanks-open {
 .privacy-modal-title {
   margin: 0.5rem 0 0;
   font-family: var(--font-display);
-  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+  font-size: var(--fs-heading-dialog);
   line-height: 1.1;
   text-transform: uppercase;
   color: var(--color-accent-pink);
@@ -6771,7 +6771,7 @@ footer {
 
   .screen .current-work-role {
     margin-top: 0.5rem;
-    font-size: clamp(1.25rem, 1.75vw, 1.6rem);
+    font-size: var(--fs-heading-dialog);
   }
 
   .screen .current-work-description {
