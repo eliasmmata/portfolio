@@ -339,9 +339,15 @@ a {
 }
 
 /* ==========================================================================
-   BUTTONS: base layout. Look (pixel arcade key) lives in "ARCADE BUTTONS v2",
-   colours in the --cap* variables below, sizes in "BUTTON SIZING".
+   ARCADE BUTTONS: everything about the pixel "arcade key" buttons lives here
+   (CTAs, card buttons, form submit, carousel arrows, popup buttons).
+   - Colours: each variant sets --cap / --cap-hi / --cap-lo / --cap-text.
+   - Look: notched pixel outline, stepped drop shadow, bevelled face with
+     scanlines and a darker side underneath; pressing pushes the face down.
+   - Sizes per context and the joystick icon come after the base look.
+   Rules keep the order they had in the file: later ones win on purpose.
    ========================================================================== */
+
 .button-section-two,
 .button-section-three,
 .button-section-four,
@@ -465,6 +471,579 @@ a {
 .projects-nav-btn:focus-visible {
   outline: 3px solid var(--color-accent-plum);
   outline-offset: 3px;
+}
+
+/* Smaller arcade arrows (reuse the .projects-nav-btn push-button look on every viewport) */
+.projects-nav-btn.work-carousel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+  cursor: pointer;
+}
+
+.projects-nav-btn {
+  display: none;
+}
+
+/* boton section two(go to portfolio) */
+.button-section-two:hover svg .joystick-handle,
+.button-section-three:hover svg .joystick-handle,
+.button-section-four:hover svg .joystick-handle,
+.card-button:hover svg .joystick-handle,
+.button-section-two:focus-visible svg .joystick-handle,
+.button-section-three:focus-visible svg .joystick-handle,
+.button-section-four:focus-visible svg .joystick-handle,
+.card-button:focus-visible svg .joystick-handle {
+  animation: joystick-bounce 0.42s steps(3, end) 2;
+}
+
+.button-section-two:active svg .joystick-handle,
+.button-section-three:active svg .joystick-handle,
+.button-section-four:active svg .joystick-handle,
+.card-button:active svg .joystick-handle {
+  animation: joystick-press 0.12s steps(2, end) 1;
+}
+
+@media only screen and (max-width: 767px) {
+  .projects-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 0;
+  }
+}
+
+.button-section-two,
+.button-section-three,
+.button-section-four,
+.card-button,
+#submit-button-form {
+  width: fit-content;
+  max-width: 100%;
+  gap: 0.6rem;
+  font-size: var(--fs-button);
+}
+
+.button-section-two > span,
+.button-section-three > span,
+.button-section-four > span,
+.card-button > span {
+  margin-left: 0;
+}
+
+.section-two-cta-row .button-section-two {
+  margin: 0;
+  gap: 0.6rem;
+  font-size: var(--fs-button);
+  justify-content: center;
+  padding: 0 0.85rem;
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+  min-height: 46px;
+}
+
+.card-button {
+  margin-inline: auto;
+}
+
+#submit-button-form {
+  line-height: normal;
+  min-width: 12rem;
+}
+
+.button-section-two,
+.button-section-three,
+.button-section-four,
+.card-button,
+#submit-button-form {
+  font-family: var(--font-pixel);
+}
+
+/* Overlay titles keep the body face, only the stack line + button go pixel */
+/* Buttons: pixel glyphs need a touch of air, not the mono tracking */
+.button-section-two,
+.button-section-three,
+.button-section-four,
+.card-button,
+#submit-button-form {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+@media only screen and (max-width: 767px) {
+  .section-two-cta-row .button-section-two {
+    padding: 0 0.6rem;
+    gap: 0.45rem;
+    font-size: 0.9rem;
+  }
+}
+
+.power-card .card-button {
+  margin-top: 0;
+}
+
+.projects-nav-btn.reel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 46px;
+  min-height: 46px;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* arrows at the ends: unlit and not pressable */
+.projects-nav-btn:disabled {
+  cursor: default;
+  opacity: 0.4;
+  filter: grayscale(0.5);
+}
+
+.projects-nav-btn:disabled:active::after {
+  inset: var(--plate-in);
+}
+
+/* the arcade push button (same as everywhere else), sized for the card */
+.reel-card .reel-card-button {
+  margin: 0.55rem 0 0;
+  padding-inline: 1.5rem;
+  font-size: var(--fs-button);
+  pointer-events: none;
+  width: 12.5rem;
+  min-height: 44px;
+}
+
+/* hovering the card presses the button's glow, like hovering the button itself */
+.reel-card:hover .reel-card-button {
+  filter: brightness(1.1);
+}
+
+.button-section-two,
+.button-section-three,
+.button-section-four,
+.card-button,
+#submit-button-form {
+  text-shadow: var(--pixel-bold);
+}
+
+/* WordPress reel: pink title + cyan arcade button (the freelance reel is the other way round: cyan title + pink button) */
+.reel--alt .reel-card .reel-card-button {
+  --cap-hi: #d9fffb;
+  --cap: var(--color-accent-cyan);
+  --cap-lo: #00897d;
+  --glow: rgba(var(--rgb-accent-cyan), 0.7);
+  --rim: var(--color-white);
+  --rim-lo: #dcefee;
+}
+
+/* joystick icon in the submit button, same size/animation as the others */
+#submit-button-form svg {
+  display: inline-block;
+  height: 1.1em !important;
+  width: auto !important;
+  flex: 0 0 auto;
+  margin-top: -5px;
+  vertical-align: middle;
+}
+
+#submit-button-form svg .joystick-handle {
+  transform-origin: 50% 100%;
+  transform-box: fill-box;
+}
+
+#submit-button-form:not(:disabled):hover svg .joystick-handle,
+#submit-button-form:not(:disabled):focus-visible svg .joystick-handle {
+  animation: joystick-bounce 0.42s steps(3, end) 2;
+}
+
+.button-section-two,
+.button-section-three,
+.button-section-four,
+.card-button,
+#submit-button-form,
+.projects-nav-btn {
+  --pix: 3px;
+  --depth: 6px;
+  /* uppercase pixel caps sit high in their line box (no descenders): nudge the
+     label down so its ink is optically centred on the face */
+  --cap-nudge: 0.07em;
+  --ink: var(--color-text-primary);
+  --drop: rgba(var(--rgb-accent-plum), 0.35);
+  margin: var(--pix);
+  border: 0;
+  border-radius: 0;
+  background: var(--cap-lo);
+  box-shadow:
+    0 calc(var(--pix) * -1) 0 0 var(--ink),
+    0 var(--pix) 0 0 var(--ink),
+    calc(var(--pix) * -1) 0 0 0 var(--ink),
+    var(--pix) 0 0 0 var(--ink),
+    var(--pix) calc(var(--pix) * 2) 0 0 var(--drop),
+    calc(var(--pix) * 2) var(--pix) 0 0 var(--drop);
+  filter: none;
+  transition: box-shadow 0.12s steps(2, end);
+}
+
+/* the face */
+.button-section-two::before,
+.button-section-three::before,
+.button-section-four::before,
+.card-button::before,
+#submit-button-form::before,
+.projects-nav-btn::before {
+  inset: 0 0 var(--depth) 0;
+  border-radius: 0;
+  background:
+    repeating-linear-gradient(0deg, rgba(var(--rgb-white), 0.09) 0 1px, transparent 1px 3px),
+    var(--cap);
+  box-shadow:
+    inset 0 var(--pix) 0 0 var(--cap-hi),
+    inset var(--pix) 0 0 0 var(--cap-hi),
+    inset 0 calc(var(--pix) * -1) 0 0 rgba(var(--rgb-black), 0.22),
+    inset calc(var(--pix) * -1) 0 0 0 rgba(var(--rgb-black), 0.14);
+  transition: inset 0.1s steps(2, end);
+}
+
+/* tiny pixel shine in the top-left corner of the face */
+.button-section-two::after,
+.button-section-three::after,
+.button-section-four::after,
+.card-button::after,
+#submit-button-form::after,
+.projects-nav-btn::after {
+  inset: auto;
+  top: calc(var(--pix) * 2);
+  left: calc(var(--pix) * 3);
+  width: calc(var(--pix) * 3);
+  height: var(--pix);
+  border-radius: 0;
+  background: rgba(var(--rgb-white), 0.85);
+  box-shadow: calc(var(--pix) * -1) var(--pix) 0 0 rgba(var(--rgb-white), 0.6);
+  transition: top 0.1s steps(2, end);
+}
+
+/* label centred on the face (not on face + side) */
+.button-section-two > *,
+.button-section-three > *,
+.button-section-four > *,
+.card-button > *,
+#submit-button-form > *,
+.projects-nav-btn > * {
+  position: relative;
+  top: calc(var(--depth) / -2 + var(--cap-nudge));
+  transition: top 0.1s steps(2, end);
+}
+
+/* hover / focus: the stepped shadow lights up in the button colour */
+.button-section-two:hover,
+.button-section-three:hover,
+.button-section-four:hover,
+.card-button:hover,
+#submit-button-form:hover,
+.projects-nav-btn:hover,
+.button-section-two:focus-visible,
+.button-section-three:focus-visible,
+.button-section-four:focus-visible,
+.card-button:focus-visible,
+#submit-button-form:focus-visible,
+.projects-nav-btn:focus-visible,
+.button-section-two.button-section-two-alt:hover,
+.button-section-two.button-section-two-alt:focus-visible {
+  --drop: var(--cap);
+  background: var(--cap-lo);
+  filter: none;
+  transform: none;
+  box-shadow:
+    0 calc(var(--pix) * -1) 0 0 var(--ink),
+    0 var(--pix) 0 0 var(--ink),
+    calc(var(--pix) * -1) 0 0 0 var(--ink),
+    var(--pix) 0 0 0 var(--ink),
+    var(--pix) calc(var(--pix) * 2) 0 0 var(--drop),
+    calc(var(--pix) * 2) var(--pix) 0 0 var(--drop);
+}
+
+.button-section-two:hover::before,
+.button-section-three:hover::before,
+.button-section-four:hover::before,
+.card-button:hover::before,
+#submit-button-form:hover::before,
+.projects-nav-btn:hover::before {
+  filter: brightness(1.08);
+}
+
+/* pressed: the face sinks over the side */
+.button-section-two:active,
+.button-section-three:active,
+.button-section-four:active,
+.card-button:active,
+#submit-button-form:active,
+.projects-nav-btn:active {
+  filter: none;
+  transform: none;
+}
+
+.button-section-two:active::before,
+.button-section-three:active::before,
+.button-section-four:active::before,
+.card-button:active::before,
+#submit-button-form:active::before,
+.projects-nav-btn:active::before {
+  inset: var(--depth) 0 0 0;
+  box-shadow:
+    inset 0 var(--pix) 0 0 rgba(var(--rgb-black), 0.18),
+    inset var(--pix) 0 0 0 rgba(var(--rgb-black), 0.1);
+}
+
+.button-section-two:active::after,
+.button-section-three:active::after,
+.button-section-four:active::after,
+.card-button:active::after,
+#submit-button-form:active::after,
+.projects-nav-btn:active::after {
+  top: calc(var(--depth) + var(--pix) * 2);
+}
+
+.button-section-two:active > *,
+.button-section-three:active > *,
+.button-section-four:active > *,
+.card-button:active > *,
+#submit-button-form:active > *,
+.projects-nav-btn:active > * {
+  top: calc(var(--depth) / 2 + var(--cap-nudge));
+}
+
+/* locked submit / arrows at the ends: no press, no lit shadow */
+#submit-button-form:disabled,
+#submit-button-form:disabled:hover,
+.projects-nav-btn:disabled,
+.projects-nav-btn:disabled:hover {
+  --drop: rgba(var(--rgb-accent-plum), 0.2);
+}
+
+#submit-button-form:disabled::before,
+#submit-button-form:disabled:active::before,
+.projects-nav-btn:disabled:active::before {
+  inset: 0 0 var(--depth) 0;
+  filter: none;
+}
+
+#submit-button-form:disabled:active::after,
+.projects-nav-btn:disabled:active::after {
+  top: calc(var(--pix) * 2);
+}
+
+#submit-button-form:disabled:active > *,
+.projects-nav-btn:disabled:active > * {
+  top: calc(var(--depth) / -2 + var(--cap-nudge));
+}
+
+/* small arrow buttons: a bit less depth */
+.projects-nav-btn {
+  --depth: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button-section-two,
+  .button-section-three,
+  .button-section-four,
+  .card-button,
+  #submit-button-form,
+  .projects-nav-btn,
+  .button-section-two::before,
+  .button-section-three::before,
+  .button-section-four::before,
+  .card-button::before,
+  #submit-button-form::before,
+  .projects-nav-btn::before,
+  .button-section-two::after,
+  .button-section-three::after,
+  .button-section-four::after,
+  .card-button::after,
+  #submit-button-form::after,
+  .projects-nav-btn::after {
+    transition: none;
+  }
+}
+
+/* pink variants: the v1 rule (higher specificity) still set the dark bezel as background, which showed as a black side; use their own darker pink */
+.button-section-three,
+.section-two-cta-row .button-section-two.button-section-two-alt,
+.section-two-cta-row .button-section-two.button-section-two-alt:hover,
+.section-two-cta-row .button-section-two.button-section-two-alt:focus-visible {
+  background: var(--cap-lo);
+}
+
+.button-section-two,
+.button-section-three,
+.button-section-four,
+.card-button,
+#submit-button-form {
+  min-height: 46px;
+  padding-inline: 1rem;
+  justify-content: center;
+}
+
+/* power-up cards */
+#stack-container .card-button {
+  width: min(100%, 16.5rem);
+}
+
+/* about levels */
+.about-level .button-section-four {
+  margin: 1.25rem 0 0;
+  width: min(100%, 14.5rem);
+}
+
+/* contact submit */
+.contact-submit #submit-button-form {
+  margin: 0;
+  width: 14rem;
+  min-width: 0;
+  min-height: 46px;
+}
+
+/* privacy popup */
+.privacy-modal .privacy-modal-close {
+  margin: 1.6rem 0 0 auto;
+  width: 12rem;
+}
+
+@media only screen and (max-width: 767px) {
+  .button-section-two,
+  .button-section-three,
+  .button-section-four,
+  .card-button,
+  #submit-button-form {
+    min-height: 44px;
+  }
+
+  .contact-submit #submit-button-form,
+  .privacy-modal .privacy-modal-close {
+    width: 100%;
+  }
+}
+
+@media (hover: none) {
+  .reel-card .reel-card-button {
+    margin: 0;
+    padding-inline: 0.9rem;
+    font-size: 0.8rem;
+    width: 10.5rem;
+    min-height: 38px;
+  }
+}
+
+/* Send: always the green (cyan) key; while locked it's just dimmed */
+#submit-button-form:disabled {
+  cursor: not-allowed;
+  --cap-hi: #d9fffb;
+  --cap: var(--color-accent-cyan);
+  --cap-lo: #00897d;
+  --cap-text: var(--color-text-primary);
+  opacity: 0.5 !important;
+}
+
+@media only screen and (min-width: 768px) and (max-width: 1022px) {
+  .section-two-cta-row .button-section-two {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+}
+
+/* keys on a dark band: black stepped shadow at rest, lit in their colour on hover */
+.hero .button-section-two {
+  --drop: rgba(var(--rgb-black), 0.6);
+}
+
+.hero .section-two-cta-row .button-section-two {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+}
+
+/* keys: black stepped shadow at rest (plum would vanish) */
+.band-dark .button-section-two,
+.band-dark .button-section-three,
+.band-dark .button-section-four,
+.band-dark .card-button,
+.band-dark #submit-button-form,
+.band-dark .projects-nav-btn {
+  --drop: rgba(var(--rgb-black), 0.6);
+}
+
+/* Hover/focus lights the stepped shadow in the key's colour everywhere, including dark sections (where the resting shadow is black) */
+:is(.button-section-two, .button-section-three, .button-section-four, .card-button, #submit-button-form, .projects-nav-btn):not(:disabled):is(:hover, :focus-visible),
+:is(.hero, .band-dark) :is(.button-section-two, .button-section-three, .button-section-four, .card-button, #submit-button-form, .projects-nav-btn):not(:disabled):is(:hover, :focus-visible),
+.reel-card:is(:hover, :focus-visible) .reel-card-button {
+  --drop: var(--cap);
+}
+
+.reel-card:is(:hover, :focus-visible) .reel-card-button::before {
+  filter: brightness(1.08);
+}
+
+@media only screen and (min-width: 1200px) {
+  .about-level .button-section-four {
+    margin-top: 1.25rem;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .projects-nav-btn,
+  .projects-nav-btn.reel-btn,
+  .projects-nav-btn.work-carousel-btn {
+    --depth: 4px;
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+  }
+
+  .projects-nav-btn .nav-chevron {
+    width: 14px;
+    height: 14px;
+  }
+
+  .about-controls .projects-nav-btn {
+    display: none;
+  }
+}
+
+@media (hover: hover) {
+  /* content pops in one piece after another */
+  .reel-card-overlay :is(.reel-card-title, .reel-card-stack, .reel-card-button) {
+    opacity: 0;
+    translate: 0 8px;
+  }
+
+  .reel-card:is(:hover, :focus-visible) .reel-card-overlay :is(.reel-card-title, .reel-card-stack, .reel-card-button) {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 0s var(--pop-delay),
+      translate 0.12s steps(2, end) var(--pop-delay);
+  }
+
+  .reel-card-overlay .reel-card-button {
+    --pop-delay: 0.3s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel-card:is(:hover, :focus-visible) .reel-card-overlay :is(.reel-card-title, .reel-card-stack, .reel-card-button) {
+    transition: none;
+  }
+}
+
+.thanks-modal .thanks-modal-close {
+  width: 12rem;
+  margin: 1.6rem 0 0;
 }
 
 .button-container {
@@ -1437,18 +2016,6 @@ nav {
   color: var(--color-accent-plum);
 }
 
-/* Smaller arcade arrows (reuse the .projects-nav-btn push-button look on every viewport) */
-.projects-nav-btn.work-carousel-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 40px;
-  min-height: 40px;
-  padding: 0;
-  cursor: pointer;
-}
-
 @media only screen and (max-width: 767px) {
   .work-carousel-progress {
     margin-top: 1.2rem;
@@ -1527,10 +2094,6 @@ nav {
 /* third section MYWORK starts */
 
 .projects-carousel-controls {
-  display: none;
-}
-
-.projects-nav-btn {
   display: none;
 }
 
@@ -1800,25 +2363,6 @@ textarea {
 
 .menu li a:hover {
   color: var(--color-accent-pink);
-}
-
-/* boton section two(go to portfolio) */
-.button-section-two:hover svg .joystick-handle,
-.button-section-three:hover svg .joystick-handle,
-.button-section-four:hover svg .joystick-handle,
-.card-button:hover svg .joystick-handle,
-.button-section-two:focus-visible svg .joystick-handle,
-.button-section-three:focus-visible svg .joystick-handle,
-.button-section-four:focus-visible svg .joystick-handle,
-.card-button:focus-visible svg .joystick-handle {
-  animation: joystick-bounce 0.42s steps(3, end) 2;
-}
-
-.button-section-two:active svg .joystick-handle,
-.button-section-three:active svg .joystick-handle,
-.button-section-four:active svg .joystick-handle,
-.card-button:active svg .joystick-handle {
-  animation: joystick-press 0.12s steps(2, end) 1;
 }
 
 /* footer hover */
@@ -2467,14 +3011,6 @@ body.googleplus-open {
     margin: 1rem 0 0;
   }
 
-  .projects-nav-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    line-height: 0;
-  }
-
   #stack-container.stack-carousel-track {
     display: flex;
     flex-wrap: nowrap;
@@ -2922,49 +3458,6 @@ body.googleplus-open {
   body {
     width: min(100% - 8rem, 1440px);
   }
-}
-
-/* ==========================================================================
-   BUTTONS HUG THEIR CONTENT
-   The plate wraps label + joystick icon instead of stretching to a fixed width.
-   ========================================================================== */
-.button-section-two,
-.button-section-three,
-.button-section-four,
-.card-button,
-#submit-button-form {
-  width: fit-content;
-  max-width: 100%;
-  gap: 0.6rem;
-  font-size: var(--fs-button);
-}
-
-.button-section-two > span,
-.button-section-three > span,
-.button-section-four > span,
-.card-button > span {
-  margin-left: 0;
-}
-
-.section-two-cta-row .button-section-two {
-  margin: 0;
-  gap: 0.6rem;
-  font-size: var(--fs-button);
-  justify-content: center;
-  padding: 0 0.85rem;
-  flex: 1 1 0;
-  min-width: 0;
-  width: auto;
-  min-height: 46px;
-}
-
-.card-button {
-  margin-inline: auto;
-}
-
-#submit-button-form {
-  line-height: normal;
-  min-width: 12rem;
 }
 
 /* ==========================================================================
@@ -3575,28 +4068,11 @@ h3 {
 .new-text,
 #watchme,
 .card h4,
-.button-section-two,
-.button-section-three,
-.button-section-four,
-.card-button,
-#submit-button-form,
 #googleplus-joke-title,
 #googleplus-joke-text,
 .googleplus-joke-close {
   font-family: var(--font-pixel);
   font-weight: 400;
-}
-
-/* Overlay titles keep the body face, only the stack line + button go pixel */
-
-/* Buttons: pixel glyphs need a touch of air, not the mono tracking */
-.button-section-two,
-.button-section-three,
-.button-section-four,
-.card-button,
-#submit-button-form {
-  font-weight: 700;
-  letter-spacing: 0.04em;
 }
 
 /* Hero kicker in its original casing ("We come in peace"), still framed by the marks */
@@ -3632,12 +4108,6 @@ h3 {
     width: 90%;
     flex-wrap: nowrap;
     gap: 0.75rem;
-  }
-
-  .section-two-cta-row .button-section-two {
-    padding: 0 0.6rem;
-    gap: 0.45rem;
-    font-size: 0.9rem;
   }
 }
 
@@ -3760,10 +4230,6 @@ h3 {
 
 .power-card .button-container {
   padding-top: 1.6rem;
-}
-
-.power-card .card-button {
-  margin-top: 0;
 }
 
 /* plum state (featured card / hover): lighter code */
@@ -4005,17 +4471,6 @@ h3 {
   margin-top: 1.6rem;
 }
 
-.projects-nav-btn.reel-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 52px;
-  height: 46px;
-  min-height: 46px;
-  padding: 0;
-  cursor: pointer;
-}
-
 .reel-counter {
   min-width: 5.5rem;
   font-family: var(--font-pixel);
@@ -4024,17 +4479,6 @@ h3 {
   letter-spacing: 0.06em;
   text-align: center;
   color: var(--color-accent-plum);
-}
-
-/* arrows at the ends: unlit and not pressable */
-.projects-nav-btn:disabled {
-  cursor: default;
-  opacity: 0.4;
-  filter: grayscale(0.5);
-}
-
-.projects-nav-btn:disabled:active::after {
-  inset: var(--plate-in);
 }
 
 /* touch: always show the "see more" plate */
@@ -4247,21 +4691,6 @@ h3 {
   height: 3.4rem;
 }
 
-/* the arcade push button (same as everywhere else), sized for the card */
-.reel-card .reel-card-button {
-  margin: 0.55rem 0 0;
-  padding-inline: 1.5rem;
-  font-size: var(--fs-button);
-  pointer-events: none;
-  width: 12.5rem;
-  min-height: 44px;
-}
-
-/* hovering the card presses the button's glow, like hovering the button itself */
-.reel-card:hover .reel-card-button {
-  filter: brightness(1.1);
-}
-
 /* WordPress reel: same component, mirrored details (neon edges swapped,
    the ghost leads the dots on top and pac-man eats the row below) */
 .reel--alt .reel-band {
@@ -4326,11 +4755,6 @@ h3 {
 #stack > h6,
 #contact-form > h6,
 .animation-one .title,
-.button-section-two,
-.button-section-three,
-.button-section-four,
-.card-button,
-#submit-button-form,
 .work-carousel-counter,
 .reel-counter,
 .current-work-label,
@@ -4398,17 +4822,6 @@ h3 {
 .about-player-name {
   text-transform: none;
   letter-spacing: -0.01em;
-}
-
-/* WordPress reel: pink title + cyan arcade button (the freelance reel is the
-   other way round: cyan title + pink button) */
-.reel--alt .reel-card .reel-card-button {
-  --cap-hi: #d9fffb;
-  --cap: var(--color-accent-cyan);
-  --cap-lo: #00897d;
-  --glow: rgba(var(--rgb-accent-cyan), 0.7);
-  --rim: var(--color-white);
-  --rim-lo: #dcefee;
 }
 
 /* ==========================================================================
@@ -4755,26 +5168,6 @@ h3 {
   }
 }
 
-/* joystick icon in the submit button, same size/animation as the others */
-#submit-button-form svg {
-  display: inline-block;
-  height: 1.1em !important;
-  width: auto !important;
-  flex: 0 0 auto;
-  margin-top: -5px;
-  vertical-align: middle;
-}
-
-#submit-button-form svg .joystick-handle {
-  transform-origin: 50% 100%;
-  transform-box: fill-box;
-}
-
-#submit-button-form:not(:disabled):hover svg .joystick-handle,
-#submit-button-form:not(:disabled):focus-visible svg .joystick-handle {
-  animation: joystick-bounce 0.42s steps(3, end) 2;
-}
-
 /* ==========================================================================
    CONTACT DIALOG: "NUEVA PARTIDA" plate sits on the top border, cutting it
    (like the old fieldset legend)
@@ -4927,10 +5320,6 @@ body.thanks-open {
   color: rgba(var(--rgb-text-on-dark), 0.92);
 }
 
-.privacy-modal .privacy-modal-close {
-  margin: 1.6rem 0 0 auto;
-}
-
 @media only screen and (max-width: 767px) {
   .privacy-modal-card {
     padding: 1.4rem 1.2rem 1.25rem;
@@ -4947,314 +5336,11 @@ body.thanks-open {
   }
 }
 
-/* ==========================================================================
-   ARCADE BUTTONS v2 (pixel): notched pixel outline, stepped drop shadow, a
-   face with a pixel bevel + scanlines + a tiny pixel shine, and a darker side
-   underneath (the key's depth). Pressing pushes the face down over the side.
-   Colours come from each variant's existing --cap / --cap-hi / --cap-lo.
-   Overrides the glossy v1 look above (same selectors, declared later).
-   ========================================================================== */
-.button-section-two,
-.button-section-three,
-.button-section-four,
-.card-button,
-#submit-button-form,
-.projects-nav-btn {
-  --pix: 3px;
-  --depth: 6px;
-  /* uppercase pixel caps sit high in their line box (no descenders): nudge the
-     label down so its ink is optically centred on the face */
-  --cap-nudge: 0.07em;
-  --ink: var(--color-text-primary);
-  --drop: rgba(var(--rgb-accent-plum), 0.35);
-  margin: var(--pix);
-  border: 0;
-  border-radius: 0;
-  background: var(--cap-lo);
-  box-shadow:
-    0 calc(var(--pix) * -1) 0 0 var(--ink),
-    0 var(--pix) 0 0 var(--ink),
-    calc(var(--pix) * -1) 0 0 0 var(--ink),
-    var(--pix) 0 0 0 var(--ink),
-    var(--pix) calc(var(--pix) * 2) 0 0 var(--drop),
-    calc(var(--pix) * 2) var(--pix) 0 0 var(--drop);
-  filter: none;
-  transition: box-shadow 0.12s steps(2, end);
-}
-
-/* the face */
-.button-section-two::before,
-.button-section-three::before,
-.button-section-four::before,
-.card-button::before,
-#submit-button-form::before,
-.projects-nav-btn::before {
-  inset: 0 0 var(--depth) 0;
-  border-radius: 0;
-  background:
-    repeating-linear-gradient(0deg, rgba(var(--rgb-white), 0.09) 0 1px, transparent 1px 3px),
-    var(--cap);
-  box-shadow:
-    inset 0 var(--pix) 0 0 var(--cap-hi),
-    inset var(--pix) 0 0 0 var(--cap-hi),
-    inset 0 calc(var(--pix) * -1) 0 0 rgba(var(--rgb-black), 0.22),
-    inset calc(var(--pix) * -1) 0 0 0 rgba(var(--rgb-black), 0.14);
-  transition: inset 0.1s steps(2, end);
-}
-
-/* tiny pixel shine in the top-left corner of the face */
-.button-section-two::after,
-.button-section-three::after,
-.button-section-four::after,
-.card-button::after,
-#submit-button-form::after,
-.projects-nav-btn::after {
-  inset: auto;
-  top: calc(var(--pix) * 2);
-  left: calc(var(--pix) * 3);
-  width: calc(var(--pix) * 3);
-  height: var(--pix);
-  border-radius: 0;
-  background: rgba(var(--rgb-white), 0.85);
-  box-shadow: calc(var(--pix) * -1) var(--pix) 0 0 rgba(var(--rgb-white), 0.6);
-  transition: top 0.1s steps(2, end);
-}
-
-/* label centred on the face (not on face + side) */
-.button-section-two > *,
-.button-section-three > *,
-.button-section-four > *,
-.card-button > *,
-#submit-button-form > *,
-.projects-nav-btn > * {
-  position: relative;
-  top: calc(var(--depth) / -2 + var(--cap-nudge));
-  transition: top 0.1s steps(2, end);
-}
-
-/* hover / focus: the stepped shadow lights up in the button colour */
-.button-section-two:hover,
-.button-section-three:hover,
-.button-section-four:hover,
-.card-button:hover,
-#submit-button-form:hover,
-.projects-nav-btn:hover,
-.button-section-two:focus-visible,
-.button-section-three:focus-visible,
-.button-section-four:focus-visible,
-.card-button:focus-visible,
-#submit-button-form:focus-visible,
-.projects-nav-btn:focus-visible,
-.button-section-two.button-section-two-alt:hover,
-.button-section-two.button-section-two-alt:focus-visible {
-  --drop: var(--cap);
-  background: var(--cap-lo);
-  filter: none;
-  transform: none;
-  box-shadow:
-    0 calc(var(--pix) * -1) 0 0 var(--ink),
-    0 var(--pix) 0 0 var(--ink),
-    calc(var(--pix) * -1) 0 0 0 var(--ink),
-    var(--pix) 0 0 0 var(--ink),
-    var(--pix) calc(var(--pix) * 2) 0 0 var(--drop),
-    calc(var(--pix) * 2) var(--pix) 0 0 var(--drop);
-}
-
-.button-section-two:hover::before,
-.button-section-three:hover::before,
-.button-section-four:hover::before,
-.card-button:hover::before,
-#submit-button-form:hover::before,
-.projects-nav-btn:hover::before {
-  filter: brightness(1.08);
-}
-
-/* pressed: the face sinks over the side */
-.button-section-two:active,
-.button-section-three:active,
-.button-section-four:active,
-.card-button:active,
-#submit-button-form:active,
-.projects-nav-btn:active {
-  filter: none;
-  transform: none;
-}
-
-.button-section-two:active::before,
-.button-section-three:active::before,
-.button-section-four:active::before,
-.card-button:active::before,
-#submit-button-form:active::before,
-.projects-nav-btn:active::before {
-  inset: var(--depth) 0 0 0;
-  box-shadow:
-    inset 0 var(--pix) 0 0 rgba(var(--rgb-black), 0.18),
-    inset var(--pix) 0 0 0 rgba(var(--rgb-black), 0.1);
-}
-
-.button-section-two:active::after,
-.button-section-three:active::after,
-.button-section-four:active::after,
-.card-button:active::after,
-#submit-button-form:active::after,
-.projects-nav-btn:active::after {
-  top: calc(var(--depth) + var(--pix) * 2);
-}
-
-.button-section-two:active > *,
-.button-section-three:active > *,
-.button-section-four:active > *,
-.card-button:active > *,
-#submit-button-form:active > *,
-.projects-nav-btn:active > * {
-  top: calc(var(--depth) / 2 + var(--cap-nudge));
-}
-
-/* locked submit / arrows at the ends: no press, no lit shadow */
-#submit-button-form:disabled,
-#submit-button-form:disabled:hover,
-.projects-nav-btn:disabled,
-.projects-nav-btn:disabled:hover {
-  --drop: rgba(var(--rgb-accent-plum), 0.2);
-}
-
-#submit-button-form:disabled::before,
-#submit-button-form:disabled:active::before,
-.projects-nav-btn:disabled:active::before {
-  inset: 0 0 var(--depth) 0;
-  filter: none;
-}
-
-#submit-button-form:disabled:active::after,
-.projects-nav-btn:disabled:active::after {
-  top: calc(var(--pix) * 2);
-}
-
-#submit-button-form:disabled:active > *,
-.projects-nav-btn:disabled:active > * {
-  top: calc(var(--depth) / -2 + var(--cap-nudge));
-}
-
-/* small arrow buttons: a bit less depth */
-.projects-nav-btn {
-  --depth: 5px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .button-section-two,
-  .button-section-three,
-  .button-section-four,
-  .card-button,
-  #submit-button-form,
-  .projects-nav-btn,
-  .button-section-two::before,
-  .button-section-three::before,
-  .button-section-four::before,
-  .card-button::before,
-  #submit-button-form::before,
-  .projects-nav-btn::before,
-  .button-section-two::after,
-  .button-section-three::after,
-  .button-section-four::after,
-  .card-button::after,
-  #submit-button-form::after,
-  .projects-nav-btn::after {
-    transition: none;
-  }
-}
-
-/* pink variants: the v1 rule (higher specificity) still set the dark bezel as
-   background, which showed as a black side; use their own darker pink */
-.button-section-three,
-.section-two-cta-row .button-section-two.button-section-two-alt,
-.section-two-cta-row .button-section-two.button-section-two-alt:hover,
-.section-two-cta-row .button-section-two.button-section-two-alt:focus-visible {
-  background: var(--cap-lo);
-}
-
-/* ==========================================================================
-   BUTTON SIZING: slimmer, and a fixed width per section (not text-driven),
-   so buttons in the same section line up
-   ========================================================================== */
-.button-section-two,
-.button-section-three,
-.button-section-four,
-.card-button,
-#submit-button-form {
-  min-height: 46px;
-  padding-inline: 1rem;
-  justify-content: center;
-}
-
-/* power-up cards */
-#stack-container .card-button {
-  width: min(100%, 16.5rem);
-}
-
-/* about levels */
-.about-level .button-section-four {
-  margin: 1.25rem 0 0;
-  width: min(100%, 14.5rem);
-}
-
-/* contact submit */
-.contact-submit #submit-button-form {
-  margin: 0;
-  width: 14rem;
-  min-width: 0;
-  min-height: 46px;
-}
-
-/* privacy popup */
-.privacy-modal .privacy-modal-close {
-  width: 12rem;
-}
-
-@media only screen and (max-width: 767px) {
-  .button-section-two,
-  .button-section-three,
-  .button-section-four,
-  .card-button,
-  #submit-button-form {
-    min-height: 44px;
-  }
-
-  .contact-submit #submit-button-form,
-  .privacy-modal .privacy-modal-close {
-    width: 100%;
-  }
-}
-
-@media (hover: none) {
-  .reel-card .reel-card-button {
-    margin: 0;
-    padding-inline: 0.9rem;
-    font-size: 0.8rem;
-    width: 10.5rem;
-    min-height: 38px;
-  }
-}
-
-/* Send: always the green (cyan) key; while locked it's just dimmed */
-#submit-button-form:disabled {
-  cursor: not-allowed;
-  --cap-hi: #d9fffb;
-  --cap: var(--color-accent-cyan);
-  --cap-lo: #00897d;
-  --cap-text: var(--color-text-primary);
-  opacity: 0.5 !important;
-}
-
 /* tablet: the stack column is narrow, stack the two CTAs (still equal width) */
 @media only screen and (min-width: 768px) and (max-width: 1022px) {
   .section-two-cta-row {
     flex-direction: column;
     flex-wrap: nowrap;
-  }
-
-  .section-two-cta-row .button-section-two {
-    flex: 0 0 auto;
-    width: 100%;
   }
 }
 
@@ -5361,11 +5447,6 @@ body.thanks-open {
   margin-top: 1.9rem;
   flex-direction: row;
   flex-wrap: nowrap;
-}
-
-/* keys on a dark band: black stepped shadow at rest, lit in their colour on hover */
-.hero .button-section-two {
-  --drop: rgba(var(--rgb-black), 0.6);
 }
 
 .hero #watchme {
@@ -5547,12 +5628,6 @@ body.thanks-open {
   .hero .whoami .color-change {
     animation: none;
   }
-}
-
-.hero .section-two-cta-row .button-section-two {
-  flex: 1 1 0;
-  width: auto;
-  min-width: 0;
 }
 
 /* single-column hero (tablet / phone): keep the stage composed and centred */
@@ -5810,16 +5885,6 @@ body {
   color: var(--color-accent-lilac);
 }
 
-/* keys: black stepped shadow at rest (plum would vanish) */
-.band-dark .button-section-two,
-.band-dark .button-section-three,
-.band-dark .button-section-four,
-.band-dark .card-button,
-.band-dark #submit-button-form,
-.band-dark .projects-nav-btn {
-  --drop: rgba(var(--rgb-black), 0.6);
-}
-
 /* --- freelance reel: the dark band becomes a light "glass" track --- */
 .band-dark .reel-band {
   background:
@@ -6052,18 +6117,6 @@ footer {
   .hero-stack .tech-item > img {
     transition: none;
   }
-}
-
-/* Hover/focus lights the stepped shadow in the key's colour everywhere,
-   including dark sections (where the resting shadow is black) */
-:is(.button-section-two, .button-section-three, .button-section-four, .card-button, #submit-button-form, .projects-nav-btn):not(:disabled):is(:hover, :focus-visible),
-:is(.hero, .band-dark) :is(.button-section-two, .button-section-three, .button-section-four, .card-button, #submit-button-form, .projects-nav-btn):not(:disabled):is(:hover, :focus-visible),
-.reel-card:is(:hover, :focus-visible) .reel-card-button {
-  --drop: var(--cap);
-}
-
-.reel-card:is(:hover, :focus-visible) .reel-card-button::before {
-  filter: brightness(1.08);
 }
 
 /* less air above section titles (the background change already marks the start) */
@@ -6715,10 +6768,6 @@ footer {
   .about-level .about-card-copy {
     flex: 1 1 auto;
   }
-
-  .about-level .button-section-four {
-    margin-top: 1.25rem;
-  }
 }
 
 /* key phrases in the About levels */
@@ -7226,20 +7275,6 @@ html {
     display: none;
   }
 
-  .projects-nav-btn,
-  .projects-nav-btn.reel-btn,
-  .projects-nav-btn.work-carousel-btn {
-    --depth: 4px;
-    width: 40px;
-    height: 40px;
-    min-height: 40px;
-  }
-
-  .projects-nav-btn .nav-chevron {
-    width: 14px;
-    height: 14px;
-  }
-
   .reel-controls {
     gap: 0.9rem;
     margin-top: 1.25rem;
@@ -7471,10 +7506,6 @@ html {
     margin-left: 0;
   }
 
-  .about-controls .projects-nav-btn {
-    display: none;
-  }
-
   .about-pager {
     gap: 0.45rem;
   }
@@ -7620,20 +7651,6 @@ html {
     animation: reel-hud-blink 1s steps(1, end) 0.34s infinite;
   }
 
-  /* content pops in one piece after another */
-  .reel-card-overlay :is(.reel-card-title, .reel-card-stack, .reel-card-button) {
-    opacity: 0;
-    translate: 0 8px;
-  }
-
-  .reel-card:is(:hover, :focus-visible) .reel-card-overlay :is(.reel-card-title, .reel-card-stack, .reel-card-button) {
-    opacity: 1;
-    translate: 0 0;
-    transition:
-      opacity 0s var(--pop-delay),
-      translate 0.12s steps(2, end) var(--pop-delay);
-  }
-
   .reel-card-overlay .reel-card-title {
     --pop-delay: 0.14s;
     font-size: clamp(1.05rem, 1.6vw, 1.45rem);
@@ -7658,10 +7675,6 @@ html {
       0 2px 0 0 rgba(var(--rgb-accent-lilac), 0.45),
       -2px 0 0 0 rgba(var(--rgb-accent-lilac), 0.45),
       2px 0 0 0 rgba(var(--rgb-accent-lilac), 0.45);
-  }
-
-  .reel-card-overlay .reel-card-button {
-    --pop-delay: 0.3s;
   }
 }
 
@@ -7705,8 +7718,7 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .reel-card-shot,
   .reel-card:is(:hover, :focus-visible) .reel-card-overlay::before,
-  .reel-card:is(:hover, :focus-visible) .reel-card-hud,
-  .reel-card:is(:hover, :focus-visible) .reel-card-overlay :is(.reel-card-title, .reel-card-stack, .reel-card-button) {
+  .reel-card:is(:hover, :focus-visible) .reel-card-hud {
     transition: none;
   }
 
@@ -7812,11 +7824,6 @@ html {
 .thanks-modal-copy .text-color-primary {
   color: var(--color-accent-cyan);
   text-shadow: none;
-}
-
-.thanks-modal .thanks-modal-close {
-  width: 12rem;
-  margin: 1.6rem 0 0;
 }
 
 @media only screen and (max-width: 767px) {
