@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#160d1a">
+    <title>404 · Game over · Elías Moreno</title>
+    <link rel="shortcut icon" type="image/jpg" href="/images/personal/space.jpg" />
+    <link rel="preload" href="/assets/fonts/FreePixel.woff2" as="font" type="font/woff2" crossorigin>
+    <!-- Self-contained on purpose (absolute paths, inline styles): this page is
+         served for any missing URL, at any depth, and must not depend on the
+         main stylesheet or scripts. -->
+    <style>
+        @font-face {
+            font-family: "FreePixel";
+            src:
+                url("/assets/fonts/FreePixel.woff2") format("woff2"),
+                url("/assets/fonts/FreePixel.ttf") format("truetype");
+            font-display: swap;
+        }
+
+        :root {
+            --cyan: #00d7c3;
+            --pink: #f979d1;
+            --plum: #66004c;
+            --lilac: #d8bfd8;
+            --ink: #191919;
+            --paper: #f4eef6;
+            --pixel: "FreePixel", ui-monospace, "Courier New", monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            display: grid;
+            place-items: center;
+            padding: 3rem 1rem 1.5rem;
+            font-family: var(--pixel);
+            color: var(--paper);
+            text-align: center;
+            background:
+                repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 3px),
+                radial-gradient(ellipse at 50% 110%, rgba(249, 121, 209, 0.28), transparent 55%),
+                radial-gradient(ellipse at 15% 10%, rgba(0, 215, 195, 0.12), transparent 45%),
+                linear-gradient(160deg, #24132b 0%, #160d1a 60%, #0b060d 100%);
+            background-attachment: fixed;
+        }
+
+        .screen {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: min(100%, 30rem);
+            padding: 3.4rem 1.5rem 2.2rem;
+            background:
+                repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 3px),
+                linear-gradient(160deg, #2c1432 0%, #1b1020 100%);
+            border: 3px solid var(--ink);
+            box-shadow:
+                inset 0 0 0 3px #1b1020,
+                inset 0 0 0 5px rgba(0, 215, 195, 0.85),
+                8px 8px 0 rgba(249, 121, 209, 0.6);
+            animation: power-on 0.22s steps(4, end);
+        }
+
+        .ghost {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 4rem;
+            height: 4rem;
+            translate: -50% -50%;
+            object-fit: cover;
+            image-rendering: pixelated;
+            box-shadow:
+                0 -3px 0 0 var(--pink),
+                0 3px 0 0 var(--pink),
+                -3px 0 0 0 var(--pink),
+                3px 0 0 0 var(--pink);
+            animation: bob 0.9s steps(2, end) infinite;
+        }
+
+        .hud {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            margin: 0;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--lilac);
+        }
+
+        .hud .lives {
+            color: var(--pink);
+        }
+
+        .code {
+            margin: 1.1rem 0 0;
+            font-size: clamp(4.5rem, 22vw, 7rem);
+            font-weight: 700;
+            line-height: 0.9;
+            letter-spacing: 0.04em;
+            color: var(--cyan);
+            text-shadow:
+                4px 4px 0 var(--plum),
+                -3px 0 0 rgba(249, 121, 209, 0.75);
+        }
+
+        h1 {
+            margin: 0.9rem 0 0;
+            font-family: var(--pixel);
+            font-size: clamp(1.5rem, 6vw, 2rem);
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--pink);
+            text-shadow: 3px 3px 0 rgba(102, 0, 76, 0.95);
+        }
+
+        .copy {
+            margin: 1.1rem 0 0;
+            font-size: 1rem;
+            line-height: 1.5;
+            color: rgba(244, 238, 246, 0.9);
+        }
+
+        .copy span {
+            display: block;
+            color: var(--lilac);
+        }
+
+        /* arcade key: face + darker side underneath, pressed on :active */
+        .btn {
+            --pix: 3px;
+            --depth: 6px;
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 13rem;
+            min-height: 46px;
+            margin: 1.8rem var(--pix) var(--pix);
+            padding: 0 1.4rem var(--depth);
+            font-family: var(--pixel);
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-decoration: none;
+            text-transform: uppercase;
+            color: var(--ink);
+            background: linear-gradient(180deg, var(--cyan) 0 calc(100% - var(--depth)), #00897d calc(100% - var(--depth)));
+            box-shadow:
+                0 calc(var(--pix) * -1) 0 0 var(--ink),
+                0 var(--pix) 0 0 var(--ink),
+                calc(var(--pix) * -1) 0 0 0 var(--ink),
+                var(--pix) 0 0 0 var(--ink),
+                var(--pix) calc(var(--pix) * 2) 0 0 rgba(0, 0, 0, 0.6),
+                calc(var(--pix) * 2) var(--pix) 0 0 rgba(0, 0, 0, 0.6);
+        }
+
+        .btn:hover,
+        .btn:focus-visible {
+            outline: none;
+            box-shadow:
+                0 calc(var(--pix) * -1) 0 0 var(--ink),
+                0 var(--pix) 0 0 var(--ink),
+                calc(var(--pix) * -1) 0 0 0 var(--ink),
+                var(--pix) 0 0 0 var(--ink),
+                var(--pix) calc(var(--pix) * 2) 0 0 var(--cyan),
+                calc(var(--pix) * 2) var(--pix) 0 0 var(--cyan);
+        }
+
+        .btn:active {
+            padding: var(--depth) 1.4rem 0;
+            background: var(--cyan);
+        }
+
+        .blink {
+            animation: blink 1s steps(1, end) infinite;
+        }
+
+        .credit {
+            margin: 1.3rem 0 0;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: rgba(216, 191, 216, 0.7);
+        }
+
+        @keyframes power-on {
+            from {
+                opacity: 0;
+                transform: scaleY(0.04);
+            }
+        }
+
+        @keyframes bob {
+            50% {
+                transform: translateY(-4px);
+            }
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .screen,
+            .ghost,
+            .blink {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="screen">
+        <img class="ghost" src="/images/personal/space.jpg" alt="" aria-hidden="true">
+        <p class="hud" aria-hidden="true"><span>Stage ??</span><span class="lives">Lives 0</span></p>
+        <p class="code">404</p>
+        <h1>Game over</h1>
+        <p class="copy">
+            Esta página no existe.
+            <span lang="en">This page doesn't exist.</span>
+        </p>
+        <a class="btn" href="/">Continue?</a>
+        <p class="credit blink" aria-hidden="true">Insert coin</p>
+    </main>
+</body>
+
+</html>

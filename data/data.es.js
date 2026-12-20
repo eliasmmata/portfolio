@@ -147,7 +147,7 @@ export const uiContent = {
         { label: "Qué datos", text: "Solo los que escribes en el formulario: nombre, correo electrónico y mensaje." },
         { label: "Para qué", text: "Para leer tu mensaje y responderte. No los uso para publicidad ni te apunto a ninguna lista." },
         { label: "Base legal", text: "Tu consentimiento, que das al marcar la casilla «Acepto». Puedes retirarlo cuando quieras." },
-        { label: "Quién más los ve", text: "El formulario se envía a través de FormSubmit (formsubmit.co), que me lo reenvía por correo. No se los cedo a nadie más." },
+        { label: "Quién más los ve", text: "El formulario se envía a través de Netlify (netlify.com), el servicio que aloja esta web, que guarda el mensaje y me avisa por correo. No se los cedo a nadie más." },
         { label: "Cuánto tiempo", text: "Solo el necesario para atender tu consulta. Después los borro." },
         { label: "Tus derechos", text: "Puedes pedir acceso, rectificación, supresión, oposición, limitación o portabilidad escribiendo a eliasmmata@hotmail.com. Si crees que no se han respetado, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es)." },
       ],
@@ -155,6 +155,8 @@ export const uiContent = {
     },
     agree: "Acepto",
     submit: "Enviar",
+    sending: "Enviando...",
+    error: "No se ha podido enviar. Inténtalo de nuevo o escríbeme por correo.",
     tooltip: "Rellena todos los campos correctamente",
   },
   footer: {
@@ -174,11 +176,11 @@ export const uiContent = {
     imageAlt: "Planta rodadora",
   },
   modal: {
+    kicker: "Stage clear",
     title: "¡Gracias!",
     bodyHtml:
       'Tu mensaje se ha entregado correctamente.<br>Revisa tu email y <span class="text-color-primary">no olvides la carpeta de Spam</span> por si acaso.',
     confirmButton: "OK",
-    learnFrontend: "Aprende FrontEnd",
   },
 };
 
@@ -479,7 +481,7 @@ export const currentStack = [
     tile: "fill",
   },
   {
-    src: "../images/logos/pm2-logo.png",
+    src: "../images/logos/pm2-logo.webp",
     alt: "Logo de PM2",
     imgClass: "tech-logo",
     tile: "light",

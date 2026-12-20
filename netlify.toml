@@ -1,0 +1,51 @@
+# Netlify config. The site is plain static files served from the repo root.
+[build]
+  publish = "."
+
+# ---------------------------------------------------------------------------
+# Routing: only the page and the files it loads should be reachable.
+#
+# - Any path that does not exist (including bare folders such as /data/,
+#   /js/ or /images/, which have no index page) gets the arcade 404.html
+#   automatically: Netlify serves /404.html for every missing path.
+# - The repo files below DO exist, so they need an explicit rule
+#   (`force = true`) to answer 404 instead of being served.
+#
+# Note: /data/*.js, /js/scripts.js and /scss/styles.css cannot be blocked,
+# the browser downloads them to render the page.
+# ---------------------------------------------------------------------------
+[[redirects]]
+  from = "/Readme.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/readme.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/eslint.config.mjs"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.gitignore"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/404.html"
+  status = 404
+  force = true
+
+# keep the 404 page out of search results
+[[headers]]
+  for = "/404.html"
+  [headers.values]
+    X-Robots-Tag = "noindex"

@@ -14,15 +14,17 @@ https://mycolor.space/?hex=%23F979D1&sub=1
 
 ## Estilos
 
+Estilo de la web retrogaming moderno
+
 Todo el CSS vive en `scss/styles.css` y se edita directamente (no hay compilación Sass, aunque la carpeta se llame `scss`).
 
 Fuentes (mismo sistema que Mensch-Maschine, cargadas desde Google Fonts en `index.html`):
 
-| Variable         | Fuente        | Uso                                        |
-| ---------------- | ------------- | ------------------------------------------ |
-| `--font-display` | Archivo Black | Títulos, siempre en mayúsculas             |
-| `--font-body`    | Archivo       | Texto                                      |
-| `--font-mono`    | IBM Plex Mono | Etiquetas pequeñas: empresa, dominios, estadísticas, pie |
+| Variable         | Fuente                                   | Uso                                                                                                                                          |
+| ---------------- | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--font-display` | Archivo Black                            | Títulos, siempre en mayúsculas                                                                                                               |
+| `--font-body`    | Archivo                                  | Texto                                                                                                                                        |
+| `--font-mono`    | IBM Plex Mono                            | Etiquetas pequeñas: empresa, dominios, estadísticas, pie                                                                                     |
 | `--font-pixel`   | FreePixel (`assets/fonts/FreePixel.ttf`) | Menú, botones, "We come in peace", subtítulos de sección, nota de hover, labels del formulario, títulos de tarjetas del stack, modal Google+ |
 
 ## Typography scale (`scss/styles.css`)
@@ -50,16 +52,6 @@ Sistema tipográfico responsive basado en `rem + clamp()`.
 ## Servers
 
 ## Tasks
-
-- Arreglar formulario (desde BBDD)
-
-- Add section Current work
-
-- Add section Current project
-
-- Scroll or arrow section for section Last Full Stack Projects
-  & Wordpress work
-  on mobile (horizontally seing 2 cards at a time)
 
 - Netlify (change url) - Buy domain
 

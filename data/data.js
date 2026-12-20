@@ -147,7 +147,7 @@ export const uiContent = {
         { label: "What data", text: "Only what you type into the form: name, email address and message." },
         { label: "What for", text: "To read your message and reply to you. I don't use it for advertising or add you to any list." },
         { label: "Legal basis", text: "Your consent, given by ticking the «I agree» box. You can withdraw it at any time." },
-        { label: "Who else sees it", text: "The form is sent through FormSubmit (formsubmit.co), which forwards it to me by email. I don't share it with anyone else." },
+        { label: "Who else sees it", text: "The form is sent through Netlify (netlify.com), the service hosting this site, which stores the message and notifies me by email. I don't share it with anyone else." },
         { label: "How long", text: "Only as long as needed to answer your enquiry. Then I delete it." },
         { label: "Your rights", text: "You can request access, rectification, erasure, objection, restriction or portability by writing to eliasmmata@hotmail.com. If you think they haven't been respected, you can complain to the Spanish Data Protection Agency (aepd.es)." },
       ],
@@ -155,6 +155,8 @@ export const uiContent = {
     },
     agree: "I agree",
     submit: "Send",
+    sending: "Sending...",
+    error: "It couldn't be sent. Try again or email me directly.",
     tooltip: "Fill all fields correctly",
   },
   footer: {
@@ -174,11 +176,11 @@ export const uiContent = {
     imageAlt: "Tumbleweed rolling by",
   },
   modal: {
+    kicker: "Stage clear",
     title: "Thanks!",
     bodyHtml:
       'Your message has been delivered successfully.<br>Check your email and <span class="text-color-primary">don\'t forget Spam folder</span> just in case.',
     confirmButton: "OK",
-    learnFrontend: "Learn FrontEnd",
   },
 };
 
@@ -479,7 +481,7 @@ export const currentStack = [
     tile: "fill",
   },
   {
-    src: "../images/logos/pm2-logo.png",
+    src: "../images/logos/pm2-logo.webp",
     alt: "PM2 Logo",
     imgClass: "tech-logo",
     tile: "light",

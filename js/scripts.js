@@ -237,6 +237,8 @@ function applyStaticContent(content, isMenuOpen = false) {
   setElementText("tooltiptext", ui.form.tooltip);
 
   setElementText("submit-button-text", ui.form.submit);
+  setElementAttribute("submit-button-form", "data-sending-text", ui.form.sending);
+  setElementText("form-error", ui.form.error);
 
   setElementAttribute("back-to-top-link", "title", ui.footer.backToTop);
   setElementAttribute("back-to-top-link", "aria-label", ui.footer.backToTop);
@@ -249,10 +251,10 @@ function applyStaticContent(content, isMenuOpen = false) {
   setElementText("copyright-separator", ui.footer.separator);
   setElementText("copyright-role", ui.footer.copyrightRole);
 
+  setElementText("modal-kicker", ui.modal.kicker);
   setElementText("modal-title", ui.modal.title);
   setElementHtml("modal-body-copy", ui.modal.bodyHtml);
   setElementText("modal-confirm-button", ui.modal.confirmButton);
-  setElementText("learn-frontend", ui.modal.learnFrontend);
 
   setElementText("googleplus-joke-title", ui.googlePlusJoke.title);
   setElementText("googleplus-joke-text", ui.googlePlusJoke.text);
@@ -409,6 +411,77 @@ function showWorkSlide(index, { keepProgress = false } = {}) {
  * freezes the progress where it is instead of restarting it. With
  * prefers-reduced-motion there's no autoplay and the active segment shows full.
  */
+/**
+ * Contact form + "thanks" popup (#thanks-modal).
+ * The form is a Netlify Form: it is sent with fetch (urlencoded POST to "/"),
+ * so the visitor stays on the page. The popup only opens once Netlify has
+ * accepted the message; if the request fails, an error line shows under the
+ * button and what was typed is kept. The popup closes with its button, the
+ * overlay or Escape.
+ */
+function initContactForm() {
+  const form = document.getElementById("message-form");
+  const modal = document.getElementById("thanks-modal");
+  const submitButton = document.getElementById("submit-button-form");
+  const submitText = document.getElementById("submit-button-text");
+  const errorLine = document.getElementById("form-error");
+  if (!form || !modal || !submitButton) return;
+
+  const setOpen = (isOpen) => {
+    modal.hidden = !isOpen;
+    modal.setAttribute("aria-hidden", String(!isOpen));
+    modal.classList.toggle("is-open", isOpen);
+    document.body.classList.toggle("thanks-open", isOpen);
+    if (isOpen) {
+      modal.querySelector(".thanks-modal-close")?.focus({ preventScroll: true });
+    }
+  };
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (submitButton.disabled) return;
+
+    const idleText = submitText?.textContent;
+    submitButton.disabled = true;
+    if (submitText) submitText.textContent = submitButton.dataset.sendingText || idleText;
+    if (errorLine) errorLine.hidden = true;
+
+    let sent = false;
+    try {
+      const response = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(new FormData(form)).toString(),
+      });
+      sent = response.ok;
+    } catch {
+      sent = false;
+    }
+
+    if (submitText) submitText.textContent = idleText;
+    if (sent) {
+      form.reset();
+      setOpen(true);
+    } else if (errorLine) {
+      errorLine.hidden = false;
+    }
+    // re-evaluates the fields: disabled again after a reset, enabled to retry
+    formInputNotEmpty();
+  });
+
+  modal.addEventListener("click", (event) => {
+    if (event.target.closest("[data-modal-close]")) {
+      setOpen(false);
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && modal.classList.contains("is-open")) {
+      setOpen(false);
+    }
+  });
+}
+
 /**
  * Privacy policy popup. Opened from the "Privacy Policy" link inside the form's
  * privacy note (delegated: that copy is re-rendered on language change).
@@ -1003,7 +1076,8 @@ function renderReelCards(projects, containerId) {
   if (!container) return;
 
   container.innerHTML = projects
-    .map((project) => {
+    .map((project, index) => {
+      const stage = String(index + 1).padStart(2, "0");
       const stack = project.description
         .split(/,\s*/)
         .map((tech) => tech.trim())
@@ -1015,6 +1089,10 @@ function renderReelCards(projects, containerId) {
             <span class="reel-card-shot" id="${project.id}"></span>
             <span class="reel-card-overlay" aria-hidden="true">
                 <img class="reel-card-ghost" src="../images/personal/space.jpg" alt="">
+                <span class="reel-card-hud">
+                    <span class="reel-card-hud-stage">Stage ${stage}</span>
+                    <span class="reel-card-hud-start">Press start</span>
+                </span>
                 <span class="reel-card-title">${project.title}</span>
                 <span class="reel-card-stack">${stack}</span>
                 <span class="button-section-three reel-card-button">
@@ -1394,6 +1472,7 @@ document.addEventListener("DOMContentLoaded", async function () {
   initAboutCarousel();
   initWorkCarousel();
   initPrivacyModal();
+  initContactForm();
   initReel("freelance-reel");
   initReel("wordpress-reel");
 });
