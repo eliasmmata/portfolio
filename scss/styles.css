@@ -5119,13 +5119,22 @@ h3 {
 }
 
 /* ==========================================================================
-   FREELANCE REEL: projects as cartridges on a dark arcade band (inspired by
-   La Vinilo's film strip): pac-dot rows instead of film perforations, neon
-   edges, scanlines, always-visible captions and a "1-3 / 6" counter.
-   3 cards per view on desktop, 2 on tablet, ~1 on phones (swipeable).
+   PROJECT REELS: the two horizontal carousels of project "cartridges"
+   (freelance projects and WordPress work).
+   - .reel / .reel-band / .reel-track: the dark band with the pac-dot rows
+     and the scroll-snapping track.
+   - .reel-card: the cartridge (pixel frame + screenshot). On pointer devices
+     hovering opens the "stage select" overlay (HUD, corner brackets, scan
+     beam, title, stack tag, button); touch shows a compact strip or nothing.
+   - .reel-controls / .reel-counter: arrows and the pixel counter underneath.
+   - .reel--alt: mirrored details for the WordPress reel.
+   Rules keep the order they had in the file: later ones win on purpose.
+   (The arcade button inside the card lives in "ARCADE BUTTONS".)
    ========================================================================== */
+
 .reel {
   --reel-gap: 1.25rem;
+  margin-top: 1rem;
 }
 
 .reel-band {
@@ -5161,14 +5170,7 @@ h3 {
     radial-gradient(circle, rgba(242, 237, 228, 0.85) 0 2.6px, transparent 3.1px) left center / 22px 100% repeat-x;
   background-origin: border-box, content-box;
   background-clip: border-box, content-box;
-}
-
-.reel-band::after {
-  background:
-    url("../images/personal/space-no-bg.png") right 1rem center / 18px 18px no-repeat,
-    radial-gradient(circle, rgba(242, 237, 228, 0.85) 0 2.6px, transparent 3.1px) left center / 22px 100% repeat-x;
-  background-origin: border-box, content-box;
-  background-clip: border-box, content-box;
+  top: 1.4rem;
 }
 
 .reel-track {
@@ -5208,6 +5210,10 @@ h3 {
     var(--pix) calc(var(--pix) * 2) 0 0 var(--pix-shadow),
     calc(var(--pix) * 2) var(--pix) 0 0 var(--pix-shadow);
   transition: transform 0.15s steps(2, end);
+  overflow: visible;
+  /* snap to the outer edge of the pixel border, not the inner box */
+  scroll-margin-inline: var(--pix);
+  flex-basis: calc((100% - (var(--reel-gap) + 6px) * 2) / 3 - var(--pix) * 2);
 }
 
 .reel-card:hover,
@@ -5227,6 +5233,7 @@ h3 {
   /* the per-project #id rules bring their own shadow; not inside the cartridge */
   box-shadow: none !important;
   transition: filter 0.2s ease;
+  aspect-ratio: 16 / 10;
 }
 
 .reel-card:hover .reel-card-shot {
@@ -5270,13 +5277,7 @@ h3 {
   color: var(--color-accent-plum);
 }
 
-/* touch: always show the "see more" plate */
-
 @media only screen and (max-width: 767px) {
-  .reel {
-    --reel-gap: 0.85rem;
-  }
-
   .reel-band::before,
   .reel-band::after {
     padding-inline: 2.2rem 0.8rem;
@@ -5294,19 +5295,7 @@ h3 {
   }
 }
 
-/* ==========================================================================
-   REEL CARDS v2: clean screenshot (like the original cards) + hover overlay
-   ========================================================================== */
-.reel-card {
-  overflow: visible;
-}
-
-.reel-card-shot {
-  aspect-ratio: 16 / 10;
-}
-
-/* overlay: dark plum glass with scanlines, content pops in with a stepped
-   "power on" (scaleY from a thin line, like an old CRT switching on) */
+/* overlay: dark plum glass with scanlines, content pops in with a stepped "power on" (scaleY from a thin line, like an old CRT switching on) */
 .reel-card-overlay {
   position: absolute;
   inset: 0;
@@ -5343,17 +5332,17 @@ h3 {
     3px 0 0 0 var(--color-accent-pink);
   animation: reel-ghost-bob 0.9s steps(2, end) infinite;
   animation-play-state: paused;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% -50%;
+  width: 3.4rem;
+  height: 3.4rem;
 }
 
 .reel-card:hover .reel-card-ghost,
 .reel-card:focus-visible .reel-card-ghost {
   animation-play-state: running;
-}
-
-@keyframes reel-ghost-bob {
-  50% {
-    transform: translateY(-4px);
-  }
 }
 
 .reel-card-overlay .reel-card-title {
@@ -5368,7 +5357,6 @@ h3 {
   color: var(--color-accent-lilac);
 }
 
-/* touch screens can't hover: show a compact title strip at the bottom instead */
 @media (hover: none) {
   .reel-card-overlay {
     inset: auto 0 0;
@@ -5403,17 +5391,13 @@ h3 {
   }
 }
 
-/* Reel: taller band, closer to the section subtitle */
-.reel {
-  margin-top: 1rem;
-}
-
 .reel-band {
   padding: 3.6rem 0;
 }
 
 @media only screen and (max-width: 767px) {
   .reel {
+    --reel-gap: 0.85rem;
     margin-top: 0.75rem;
   }
 
@@ -5422,27 +5406,13 @@ h3 {
   }
 }
 
-/* Reel symmetry: each cartridge has a 3px margin (room for its pixel border)
-   and a 6px stepped shadow to the right/bottom. Subtract the margins from the
-   card width and add the shadow overhang to the right padding, so the empty
-   space looks the same on both sides of the band. */
-.reel-card {
-  /* snap to the outer edge of the pixel border, not the inner box */
-  scroll-margin-inline: var(--pix);
-}
-
 .reel-track {
   padding-right: calc(var(--reel-gap) + 3px);
 }
 
-/* Cards sit a bit further apart than the side padding, so the next cartridge's
-   pixel border doesn't peek in at the right edge */
+/* Cards sit a bit further apart than the side padding, so the next cartridge's pixel border doesn't peek in at the right edge */
 .reel-track {
   gap: calc(var(--reel-gap) + 6px);
-}
-
-.reel-card {
-  flex-basis: calc((100% - (var(--reel-gap) + 6px) * 2) / 3 - var(--pix) * 2);
 }
 
 @media only screen and (min-width: 768px) and (max-width: 1022px) {
@@ -5452,36 +5422,17 @@ h3 {
 }
 
 @media only screen and (max-width: 767px) {
-  .reel-track {
-    gap: var(--reel-gap);
-  }
-
   .reel-card {
     flex-basis: 84%;
   }
 }
-
-/* ==========================================================================
-   REEL CARDS v3: ghost pokes out above the card on hover (like the original
-   project cards) and the same arcade "see more" push button in both reels
-   ========================================================================== */
 
 .reel-card-overlay {
   padding-top: 2.4rem;
   transform-origin: center;
 }
 
-.reel-card-ghost {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  translate: -50% -50%;
-  width: 3.4rem;
-  height: 3.4rem;
-}
-
-/* WordPress reel: same component, mirrored details (neon edges swapped,
-   the ghost leads the dots on top and pac-man eats the row below) */
+/* WordPress reel: same component, mirrored details (neon edges swapped, the ghost leads the dots on top and pac-man eats the row below) */
 .reel--alt .reel-band {
   box-shadow:
     inset 0 3px 0 rgba(var(--rgb-accent-pink), 0.55),
@@ -5519,12 +5470,246 @@ h3 {
   color: var(--color-accent-pink);
 }
 
-/* touch: compact strip, ghost hidden, smaller arcade button */
 @media (hover: none) {
   .reel-card-overlay {
     padding-top: 0.6rem;
   }
 }
+
+.reel-counter,
+.reel-card-stack {
+  text-shadow: var(--pixel-bold);
+}
+
+/* Reel: more vertical room so the hovered card's ghost (which pokes out on top) doesn't crowd the dot rows */
+.reel-band {
+  padding-top: 2.9rem;
+  padding-bottom: 4.4rem;
+}
+
+.reel-track {
+  padding-top: 2.4rem;
+}
+
+.reel-band::after {
+  background:
+    url("../images/personal/space-no-bg.png") right 1rem center / 18px 18px no-repeat,
+    radial-gradient(circle, rgba(242, 237, 228, 0.85) 0 2.6px, transparent 3.1px) left center / 22px 100% repeat-x;
+  background-origin: border-box, content-box;
+  background-clip: border-box, content-box;
+  bottom: 1.4rem;
+}
+
+@media only screen and (max-width: 767px) {
+  .reel-band {
+    padding-top: 2.3rem;
+    padding-bottom: 3.6rem;
+  }
+
+  .reel-track {
+    gap: var(--reel-gap);
+    padding-top: 1.9rem;
+  }
+
+  .reel-band::before {
+    top: 1.1rem;
+  }
+
+  .reel-band::after {
+    bottom: 1.1rem;
+  }
+}
+
+/* --- freelance reel: the dark band becomes a light "glass" track --- */
+.band-dark .reel-band {
+  background:
+    repeating-linear-gradient(0deg, rgba(var(--rgb-white), 0.03) 0 1px, transparent 1px 3px),
+    rgba(var(--rgb-accent-lilac), 0.08);
+  border-top: 2px dashed rgba(var(--rgb-accent-lilac), 0.35);
+  border-bottom: 2px dashed rgba(var(--rgb-accent-lilac), 0.35);
+  box-shadow: none;
+}
+
+.band-dark .reel-counter {
+  color: var(--color-accent-lilac);
+}
+
+@media only screen and (max-width: 767px) {
+  .reel-card-overlay {
+    display: none;
+  }
+
+  .reel-controls {
+    gap: 0.9rem;
+    margin-top: 1.25rem;
+  }
+
+  .reel-counter {
+    min-width: 4.5rem;
+    font-size: 1rem;
+  }
+}
+
+.reel-card-hud {
+  display: none;
+}
+
+@media (hover: hover) {
+  .reel-card:is(:hover, :focus-visible) {
+    transform: translate(-3px, -3px);
+  }
+
+  /* screenshot steps back so the text never fights with it */
+  .reel-card-shot {
+    transition: filter 0.2s steps(3, end);
+  }
+
+  .reel-card:is(:hover, :focus-visible) .reel-card-shot {
+    filter: blur(2px) saturate(0.55) brightness(0.6);
+  }
+
+  .reel-card-overlay {
+    gap: 0.7rem;
+    background:
+      repeating-linear-gradient(0deg, rgba(var(--rgb-white), 0.045) 0 1px, transparent 1px 3px),
+      radial-gradient(ellipse at 50% 55%, rgba(var(--rgb-surface-night), 0.96) 0%, rgba(var(--rgb-surface-night), 0.86) 60%, rgba(var(--rgb-accent-plum), 0.55) 130%);
+  }
+
+  /* corner brackets: start wide, lock on in three steps */
+  .reel-card-overlay::before {
+    --b: var(--color-accent-cyan);
+    --len: 18px;
+    --thick: 3px;
+    content: "";
+    position: absolute;
+    inset: 1.7rem;
+    background:
+      linear-gradient(var(--b), var(--b)) top left / var(--len) var(--thick),
+      linear-gradient(var(--b), var(--b)) top left / var(--thick) var(--len),
+      linear-gradient(var(--b), var(--b)) top right / var(--len) var(--thick),
+      linear-gradient(var(--b), var(--b)) top right / var(--thick) var(--len),
+      linear-gradient(var(--b), var(--b)) bottom left / var(--len) var(--thick),
+      linear-gradient(var(--b), var(--b)) bottom left / var(--thick) var(--len),
+      linear-gradient(var(--b), var(--b)) bottom right / var(--len) var(--thick),
+      linear-gradient(var(--b), var(--b)) bottom right / var(--thick) var(--len);
+    background-repeat: no-repeat;
+    pointer-events: none;
+  }
+
+  .reel-card:is(:hover, :focus-visible) .reel-card-overlay::before {
+    inset: 0.7rem;
+    transition: inset 0.24s steps(3, end) 0.1s;
+  }
+
+  /* scan beam sweeping down the screen */
+  .reel-card-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent, rgba(var(--rgb-accent-cyan), 0.08) 70%, rgba(var(--rgb-accent-cyan), 0.2) 96%, transparent) no-repeat 0 -50% / 100% 30%;
+    pointer-events: none;
+  }
+
+  /* content stays above the beam */
+  .reel-card-overlay > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .reel-card-overlay > :is(.reel-card-ghost, .reel-card-hud) {
+    position: absolute;
+  }
+
+  .reel-card:is(:hover, :focus-visible) .reel-card-overlay::after {
+    animation: reel-scan-beam 2.6s linear 0.2s infinite;
+  }
+
+  /* HUD line, tucked inside the top brackets (the ghost sits between them) */
+  .reel-card-hud {
+    position: absolute;
+    top: 1.25rem;
+    left: 1.45rem;
+    right: 1.45rem;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-pixel);
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0;
+  }
+
+  .reel-card-hud-stage {
+    color: var(--color-accent-lilac);
+  }
+
+  .reel-card-hud-start {
+    color: var(--color-accent-pink);
+  }
+
+  .reel-card:is(:hover, :focus-visible) .reel-card-hud {
+    opacity: 1;
+    transition: opacity 0s 0.34s;
+  }
+
+  .reel-card:is(:hover, :focus-visible) .reel-card-hud-start {
+    animation: reel-hud-blink 1s steps(1, end) 0.34s infinite;
+  }
+
+  .reel-card-overlay .reel-card-title {
+    --pop-delay: 0.14s;
+    font-size: clamp(1.05rem, 1.6vw, 1.45rem);
+    letter-spacing: 0.02em;
+    text-shadow: 3px 3px 0 rgba(var(--rgb-accent-plum), 0.95);
+  }
+
+  /* one short RGB-split glitch as the title lands */
+  .reel-card:is(:hover, :focus-visible) .reel-card-overlay .reel-card-title {
+    animation: reel-title-glitch 0.36s steps(1, end) 0.14s 1;
+  }
+
+  /* stack as a little pixel tag */
+  .reel-card-overlay .reel-card-stack {
+    --pop-delay: 0.22s;
+    padding: 0.3rem 0.6rem 0.25rem;
+    font-size: 0.82rem;
+    color: var(--color-accent-lilac);
+    background: rgba(var(--rgb-accent-lilac), 0.1);
+    box-shadow:
+      0 -2px 0 0 rgba(var(--rgb-accent-lilac), 0.45),
+      0 2px 0 0 rgba(var(--rgb-accent-lilac), 0.45),
+      -2px 0 0 0 rgba(var(--rgb-accent-lilac), 0.45),
+      2px 0 0 0 rgba(var(--rgb-accent-lilac), 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel-card-shot,
+  .reel-card:is(:hover, :focus-visible) .reel-card-overlay::before,
+  .reel-card:is(:hover, :focus-visible) .reel-card-hud {
+    transition: none;
+  }
+
+  .reel-card:is(:hover, :focus-visible) .reel-card-overlay::after,
+  .reel-card:is(:hover, :focus-visible) .reel-card-hud-start,
+  .reel-card:is(:hover, :focus-visible) .reel-card-overlay .reel-card-title {
+    animation: none;
+  }
+}
+
+/* touch: always show the "see more" plate */
+
+@keyframes reel-ghost-bob {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* touch screens can't hover: show a compact title strip at the bottom instead */
+
+/* touch: compact strip, ghost hidden, smaller arcade button */
 
 /* ==========================================================================
    PIXEL BOLD: FreePixel ships a single weight, so the browser's synthetic
@@ -5544,7 +5729,6 @@ h3 {
 #stack > h6,
 #contact-form > h6,
 .work-carousel-counter,
-.reel-counter,
 .current-work-label,
 .current-work-tag-inner,
 .power-card-code,
@@ -5553,7 +5737,6 @@ h3 {
 .about-stat dd,
 .about-level-number,
 .about-level-kicker,
-.reel-card-stack,
 .work-carousel-visit,
 .power-card h4 {
   text-shadow: var(--pixel-bold);
@@ -5564,44 +5747,6 @@ h3 {
   text-shadow:
     var(--pixel-bold),
     0.5px 1px 0 rgba(var(--rgb-accent-plum), 0.2);
-}
-
-/* Reel: more vertical room so the hovered card's ghost (which pokes out on
-   top) doesn't crowd the dot rows */
-.reel-band {
-  padding-top: 2.9rem;
-  padding-bottom: 4.4rem;
-}
-
-.reel-track {
-  padding-top: 2.4rem;
-}
-
-.reel-band::before {
-  top: 1.4rem;
-}
-
-.reel-band::after {
-  bottom: 1.4rem;
-}
-
-@media only screen and (max-width: 767px) {
-  .reel-band {
-    padding-top: 2.3rem;
-    padding-bottom: 3.6rem;
-  }
-
-  .reel-track {
-    padding-top: 1.9rem;
-  }
-
-  .reel-band::before {
-    top: 1.1rem;
-  }
-
-  .reel-band::after {
-    bottom: 1.1rem;
-  }
 }
 
 /* player handle: keep it lowercase, like a real @username */
@@ -6275,20 +6420,6 @@ body {
 }
 
 .band-dark h6 {
-  color: var(--color-accent-lilac);
-}
-
-/* --- freelance reel: the dark band becomes a light "glass" track --- */
-.band-dark .reel-band {
-  background:
-    repeating-linear-gradient(0deg, rgba(var(--rgb-white), 0.03) 0 1px, transparent 1px 3px),
-    rgba(var(--rgb-accent-lilac), 0.08);
-  border-top: 2px dashed rgba(var(--rgb-accent-lilac), 0.35);
-  border-bottom: 2px dashed rgba(var(--rgb-accent-lilac), 0.35);
-  box-shadow: none;
-}
-
-.band-dark .reel-counter {
   color: var(--color-accent-lilac);
 }
 
@@ -7181,21 +7312,6 @@ html {
    Mobile: project cards show just the screenshot (the whole card is still
    the link), and smaller carousel arrows (~40px). Desktop untouched.
    ========================================================================== */
-@media only screen and (max-width: 767px) {
-  .reel-card-overlay {
-    display: none;
-  }
-
-  .reel-controls {
-    gap: 0.9rem;
-    margin-top: 1.25rem;
-  }
-
-  .reel-counter {
-    min-width: 4.5rem;
-    font-size: 1rem;
-  }
-}
 
 /* ==========================================================================
    Mobile: smaller portrait, About levels as a carousel, footer dock spread.
@@ -7447,148 +7563,6 @@ html {
   }
 }
 
-/* ==========================================================================
-   REEL CARDS v4: hover = arcade "stage select" screen. The screenshot drops
-   back (dim + soft), cyan corner brackets lock on, a HUD line shows the stage
-   number and a blinking PRESS START, a scan beam sweeps the card and the
-   title / stack / button pop in one after another with stepped timing.
-   Pointer devices only; touch keeps its own layout.
-   ========================================================================== */
-.reel-card-hud {
-  display: none;
-}
-
-@media (hover: hover) {
-  .reel-card:is(:hover, :focus-visible) {
-    transform: translate(-3px, -3px);
-  }
-
-  /* screenshot steps back so the text never fights with it */
-  .reel-card-shot {
-    transition: filter 0.2s steps(3, end);
-  }
-
-  .reel-card:is(:hover, :focus-visible) .reel-card-shot {
-    filter: blur(2px) saturate(0.55) brightness(0.6);
-  }
-
-  .reel-card-overlay {
-    gap: 0.7rem;
-    background:
-      repeating-linear-gradient(0deg, rgba(var(--rgb-white), 0.045) 0 1px, transparent 1px 3px),
-      radial-gradient(ellipse at 50% 55%, rgba(var(--rgb-surface-night), 0.96) 0%, rgba(var(--rgb-surface-night), 0.86) 60%, rgba(var(--rgb-accent-plum), 0.55) 130%);
-  }
-
-  /* corner brackets: start wide, lock on in three steps */
-  .reel-card-overlay::before {
-    --b: var(--color-accent-cyan);
-    --len: 18px;
-    --thick: 3px;
-    content: "";
-    position: absolute;
-    inset: 1.7rem;
-    background:
-      linear-gradient(var(--b), var(--b)) top left / var(--len) var(--thick),
-      linear-gradient(var(--b), var(--b)) top left / var(--thick) var(--len),
-      linear-gradient(var(--b), var(--b)) top right / var(--len) var(--thick),
-      linear-gradient(var(--b), var(--b)) top right / var(--thick) var(--len),
-      linear-gradient(var(--b), var(--b)) bottom left / var(--len) var(--thick),
-      linear-gradient(var(--b), var(--b)) bottom left / var(--thick) var(--len),
-      linear-gradient(var(--b), var(--b)) bottom right / var(--len) var(--thick),
-      linear-gradient(var(--b), var(--b)) bottom right / var(--thick) var(--len);
-    background-repeat: no-repeat;
-    pointer-events: none;
-  }
-
-  .reel-card:is(:hover, :focus-visible) .reel-card-overlay::before {
-    inset: 0.7rem;
-    transition: inset 0.24s steps(3, end) 0.1s;
-  }
-
-  /* scan beam sweeping down the screen */
-  .reel-card-overlay::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, transparent, rgba(var(--rgb-accent-cyan), 0.08) 70%, rgba(var(--rgb-accent-cyan), 0.2) 96%, transparent) no-repeat 0 -50% / 100% 30%;
-    pointer-events: none;
-  }
-
-  /* content stays above the beam */
-  .reel-card-overlay > * {
-    position: relative;
-    z-index: 1;
-  }
-
-  .reel-card-overlay > :is(.reel-card-ghost, .reel-card-hud) {
-    position: absolute;
-  }
-
-  .reel-card:is(:hover, :focus-visible) .reel-card-overlay::after {
-    animation: reel-scan-beam 2.6s linear 0.2s infinite;
-  }
-
-  /* HUD line, tucked inside the top brackets (the ghost sits between them) */
-  .reel-card-hud {
-    position: absolute;
-    top: 1.25rem;
-    left: 1.45rem;
-    right: 1.45rem;
-    display: flex;
-    justify-content: space-between;
-    font-family: var(--font-pixel);
-    font-size: 0.8rem;
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    opacity: 0;
-  }
-
-  .reel-card-hud-stage {
-    color: var(--color-accent-lilac);
-  }
-
-  .reel-card-hud-start {
-    color: var(--color-accent-pink);
-  }
-
-  .reel-card:is(:hover, :focus-visible) .reel-card-hud {
-    opacity: 1;
-    transition: opacity 0s 0.34s;
-  }
-
-  .reel-card:is(:hover, :focus-visible) .reel-card-hud-start {
-    animation: reel-hud-blink 1s steps(1, end) 0.34s infinite;
-  }
-
-  .reel-card-overlay .reel-card-title {
-    --pop-delay: 0.14s;
-    font-size: clamp(1.05rem, 1.6vw, 1.45rem);
-    letter-spacing: 0.02em;
-    text-shadow: 3px 3px 0 rgba(var(--rgb-accent-plum), 0.95);
-  }
-
-  /* one short RGB-split glitch as the title lands */
-  .reel-card:is(:hover, :focus-visible) .reel-card-overlay .reel-card-title {
-    animation: reel-title-glitch 0.36s steps(1, end) 0.14s 1;
-  }
-
-  /* stack as a little pixel tag */
-  .reel-card-overlay .reel-card-stack {
-    --pop-delay: 0.22s;
-    padding: 0.3rem 0.6rem 0.25rem;
-    font-size: 0.82rem;
-    color: var(--color-accent-lilac);
-    background: rgba(var(--rgb-accent-lilac), 0.1);
-    box-shadow:
-      0 -2px 0 0 rgba(var(--rgb-accent-lilac), 0.45),
-      0 2px 0 0 rgba(var(--rgb-accent-lilac), 0.45),
-      -2px 0 0 0 rgba(var(--rgb-accent-lilac), 0.45),
-      2px 0 0 0 rgba(var(--rgb-accent-lilac), 0.45);
-  }
-}
-
 @keyframes reel-scan-beam {
   from {
     background-position: 0 -50%;
@@ -7623,20 +7597,6 @@ html {
 
   100% {
     transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reel-card-shot,
-  .reel-card:is(:hover, :focus-visible) .reel-card-overlay::before,
-  .reel-card:is(:hover, :focus-visible) .reel-card-hud {
-    transition: none;
-  }
-
-  .reel-card:is(:hover, :focus-visible) .reel-card-overlay::after,
-  .reel-card:is(:hover, :focus-visible) .reel-card-hud-start,
-  .reel-card:is(:hover, :focus-visible) .reel-card-overlay .reel-card-title {
-    animation: none;
   }
 }
 
