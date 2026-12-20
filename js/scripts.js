@@ -1142,6 +1142,23 @@ function updateReel(reelId) {
     counter.textContent = first === last ? `${first} / ${cards.length}` : `${first}-${last} / ${cards.length}`;
   }
 
+  // progress rail: pac-man sits on the dot that matches the scroll position
+  const rail = reel.querySelector(".reel-rail");
+  if (rail) {
+    const dot = parseFloat(getComputedStyle(rail).getPropertyValue("--dot")) || 22;
+    const dots = Math.max(2, Math.floor(rail.clientWidth / dot));
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    const progress = maxScroll > 0 ? Math.min(Math.max(track.scrollLeft / maxScroll, 0), 1) : 0;
+    const index = Math.round(progress * (dots - 1));
+    const previous = Number(rail.dataset.index || 0);
+    if (index !== previous) reel.dataset.railDir = index < previous ? "back" : "forward";
+    rail.dataset.index = String(index);
+    rail.style.setProperty("--n", String(dots));
+    rail.style.setProperty("--i", String(index));
+    reel.classList.toggle("has-chase", index >= 3);
+    reel.classList.toggle("is-rail-end", index === dots - 1);
+  }
+
   // small tolerance: scroll-snap can rest a few px off (the cartridge's pixel border margin)
   const atStart = track.scrollLeft <= 8;
   const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;

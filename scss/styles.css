@@ -5083,8 +5083,8 @@ h3 {
 /* ==========================================================================
    PROJECT REELS: the two horizontal carousels of project "cartridges"
    (freelance projects and WordPress work).
-   - .reel / .reel-band / .reel-track: the dark band with the pac-dot rows
-     and the scroll-snapping track.
+   - .reel / .reel-band / .reel-rail / .reel-track: the band, the pac-dot
+     progress rail (pac-man = scroll position) and the scroll-snapping track.
    - .reel-card: the cartridge (pixel frame + screenshot). On pointer devices
      hovering opens the "stage select" overlay (HUD, corner brackets, scan
      beam, title, stack tag, button); touch shows a compact strip or nothing.
@@ -5112,28 +5112,7 @@ h3 {
     0 14px 26px -14px rgba(var(--rgb-accent-plum), 0.65);
 }
 
-/* pac-dot rows: pac-man chasing the dots on top, the ghost at the end below */
-.reel-band::before,
-.reel-band::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 18px;
-  padding-inline: 2.6rem;
-  image-rendering: pixelated;
-  pointer-events: none;
-}
 
-/* note: origin/clip go after the background shorthand, which would reset them */
-.reel-band::before {
-  background:
-    url("../images/personal/pacman-no-bg.png") left 1rem center / 18px 18px no-repeat,
-    radial-gradient(circle, rgba(242, 237, 228, 0.85) 0 2.6px, transparent 3.1px) left center / 22px 100% repeat-x;
-  background-origin: border-box, content-box;
-  background-clip: border-box, content-box;
-  top: 1.4rem;
-}
 
 .reel-track {
   display: flex;
@@ -5364,11 +5343,6 @@ h3 {
 }
 
 @media only screen and (max-width: 767px) {
-  .reel-band::before,
-  .reel-band::after {
-    padding-inline: 2.2rem 0.8rem;
-  }
-
   .reel {
     --reel-gap: 0.85rem;
     margin-top: 0.75rem;
@@ -5388,28 +5362,12 @@ h3 {
   transform-origin: center;
 }
 
-/* WordPress reel: same component, mirrored details (neon edges swapped, the ghost leads the dots on top and pac-man eats the row below) */
+/* WordPress reel: same component on the light section (card neon colours swapped) */
+/* no band here either: the reel sits straight on the light section */
 .reel--alt .reel-band {
-  box-shadow:
-    inset 0 3px 0 rgba(var(--rgb-accent-pink), 0.55),
-    inset 0 -3px 0 rgba(var(--rgb-accent-cyan), 0.55),
-    0 14px 26px -14px rgba(var(--rgb-accent-plum), 0.65);
-}
-
-.reel--alt .reel-band::before {
-  background:
-    url("../images/personal/space-no-bg.png") left 1rem center / 18px 18px no-repeat,
-    radial-gradient(circle, rgba(242, 237, 228, 0.85) 0 2.6px, transparent 3.1px) left center / 22px 100% repeat-x;
-  background-origin: border-box, content-box;
-  background-clip: border-box, content-box;
-}
-
-.reel--alt .reel-band::after {
-  background:
-    url("../images/personal/pacman-no-bg.png") left 1rem center / 18px 18px no-repeat,
-    radial-gradient(circle, rgba(242, 237, 228, 0.85) 0 2.6px, transparent 3.1px) left center / 22px 100% repeat-x;
-  background-origin: border-box, content-box;
-  background-clip: border-box, content-box;
+  background: none;
+  border: 0;
+  box-shadow: none;
 }
 
 .reel--alt .reel-card {
@@ -5447,15 +5405,6 @@ h3 {
   padding-top: 2.4rem;
 }
 
-.reel-band::after {
-  background:
-    url("../images/personal/space-no-bg.png") right 1rem center / 18px 18px no-repeat,
-    radial-gradient(circle, rgba(242, 237, 228, 0.85) 0 2.6px, transparent 3.1px) left center / 22px 100% repeat-x;
-  background-origin: border-box, content-box;
-  background-clip: border-box, content-box;
-  bottom: 1.4rem;
-}
-
 @media only screen and (max-width: 767px) {
   .reel-band {
     padding-top: 2.3rem;
@@ -5465,14 +5414,6 @@ h3 {
   .reel-track {
     gap: var(--reel-gap);
     padding-top: 1.9rem;
-  }
-
-  .reel-band::before {
-    top: 1.1rem;
-  }
-
-  .reel-band::after {
-    bottom: 1.1rem;
   }
 
   .reel-card-overlay {
@@ -5490,13 +5431,10 @@ h3 {
   }
 }
 
-/* --- freelance reel: the dark band becomes a light "glass" track --- */
+/* --- freelance reel (dark section): no band at all, the reel sits straight on the section --- */
 .band-dark .reel-band {
-  background:
-    repeating-linear-gradient(0deg, rgba(var(--rgb-white), 0.03) 0 1px, transparent 1px 3px),
-    rgba(var(--rgb-accent-lilac), 0.08);
-  border-top: 2px dashed rgba(var(--rgb-accent-lilac), 0.35);
-  border-bottom: 2px dashed rgba(var(--rgb-accent-lilac), 0.35);
+  background: none;
+  border: 0;
   box-shadow: none;
 }
 
@@ -5664,6 +5602,124 @@ h3 {
 /* touch screens can't hover: show a compact title strip at the bottom instead */
 
 /* touch: compact strip, ghost hidden, smaller arcade button */
+
+/* --- progress rail: a row of pac-dots above the cards. Pac-man's position is
+   the carousel's scroll position (scripts.js sets --i = dot he is on and
+   --n = number of dots), the dots behind him are eaten, the ghost chases him
+   three dots back and a power pellet waits at the end of the row. --- */
+.reel-band {
+  padding-top: 1.5rem;
+  padding-bottom: 1.6rem;
+}
+
+/* room between the rail and the cards for the ghost that pokes out of a hovered card */
+.reel-track {
+  padding-top: 3.4rem;
+}
+
+.reel-rail {
+  --i: 0;
+  --n: 1;
+  --dot: 22px;
+  --pac: 20px;
+  --rail-dot: rgba(242, 237, 228, 0.85);
+  position: relative;
+  height: var(--pac);
+  margin-inline: calc(var(--reel-gap) + 3px);
+}
+
+.reel-rail-dots {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--n) * var(--dot));
+  background: radial-gradient(circle, var(--rail-dot) 0 2.6px, transparent 3.1px) left center / var(--dot) 100% repeat-x;
+  /* eaten: everything up to (and including) the dot pac-man is on */
+  -webkit-mask-image: linear-gradient(90deg, transparent calc((var(--i) + 1) * var(--dot)), #000 0);
+  mask-image: linear-gradient(90deg, transparent calc((var(--i) + 1) * var(--dot)), #000 0);
+}
+
+.reel-rail-pac,
+.reel-rail-ghost,
+.reel-rail-goal {
+  position: absolute;
+  top: 0;
+  width: var(--pac);
+  height: var(--pac);
+  image-rendering: pixelated;
+}
+
+.reel-rail-pac {
+  left: calc(var(--i) * var(--dot) + (var(--dot) - var(--pac)) / 2);
+  background: url("../images/personal/pacman-sprite.svg") 0 0 / 300% 100% no-repeat;
+  filter: drop-shadow(0 0 6px rgba(255, 216, 74, 0.45));
+  animation: hero-pacman-chomp 0.36s steps(1, end) infinite;
+}
+
+/* on the light section the dots are plum and pac-man gets a dark edge */
+.reel--alt .reel-rail {
+  --rail-dot: rgba(var(--rgb-accent-plum), 0.6);
+}
+
+.reel--alt .reel-rail-pac {
+  filter: drop-shadow(0 0 1px var(--color-text-primary)) drop-shadow(0 0 1px var(--color-text-primary));
+}
+
+.reel--alt .reel-rail-goal {
+  background: radial-gradient(circle, var(--color-accent-plum) 0 5px, transparent 5.5px);
+}
+
+/* heading back to the start: he turns around */
+.reel[data-rail-dir="back"] .reel-rail-pac {
+  scale: -1 1;
+}
+
+.reel-rail-ghost {
+  left: calc((var(--i) - 3) * var(--dot) + (var(--dot) - var(--pac)) / 2);
+  background: url("../images/personal/space-no-bg.png") center / contain no-repeat;
+  visibility: hidden;
+}
+
+.reel.has-chase .reel-rail-ghost {
+  visibility: visible;
+}
+
+/* power pellet on the last dot; once eaten the ghost turns blue */
+.reel-rail-goal {
+  left: calc((var(--n) - 1) * var(--dot) + (var(--dot) - var(--pac)) / 2);
+  background: radial-gradient(circle, var(--color-accent-pink) 0 5px, transparent 5.5px);
+  animation: reel-hud-blink 0.8s steps(1, end) infinite;
+}
+
+.reel.is-rail-end .reel-rail-goal {
+  visibility: hidden;
+}
+
+.reel.is-rail-end .reel-rail-ghost {
+  filter: hue-rotate(250deg) saturate(1.6);
+}
+
+@media only screen and (max-width: 767px) {
+  .reel-band {
+    padding-top: 1.2rem;
+    padding-bottom: 1.2rem;
+  }
+
+  .reel-track {
+    padding-top: 1.1rem;
+  }
+
+  .reel-rail {
+    --dot: 18px;
+    --pac: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel-rail-pac,
+  .reel-rail-goal {
+    animation: none;
+  }
+}
 
 /* ==========================================================================
    PIXEL BOLD: FreePixel ships a single weight, so the browser's synthetic
